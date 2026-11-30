@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 
 class CatalogSortSheet extends StatelessWidget {
-  const CatalogSortSheet({required this.selectedSort, required this.onSelected, super.key});
+  const CatalogSortSheet({
+    required this.selectedSort,
+    required this.onSelected,
+    super.key,
+  });
 
   final String selectedSort;
   final ValueChanged<String> onSelected;
@@ -21,7 +25,10 @@ class CatalogSortSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Urutkan katalog', style: Theme.of(context).textTheme.titleLarge),
+            Text(
+              'Urutkan katalog',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
             const SizedBox(height: 12),
             RadioGroup<String>(
               groupValue: selectedSort,

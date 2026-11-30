@@ -14,10 +14,7 @@ class CatalogApi {
     int page = 1,
   }) async {
     final trimmedQuery = query.trim();
-    final parameters = <String, String>{
-      'page': page.toString(),
-      'sort': sort,
-    };
+    final parameters = <String, String>{'page': page.toString(), 'sort': sort};
     if (trimmedQuery.isNotEmpty) {
       parameters['q'] = trimmedQuery;
     }

@@ -17,7 +17,8 @@ class ApiClient {
     if (queryParameters != null) {
       parameters.addAll(queryParameters);
     }
-    final uri = Uri.parse('${ApiConstants.baseUrl}$path').replace(queryParameters: parameters);
+    final uri = Uri.parse('${ApiConstants.baseUrl}$path')
+        .replace(queryParameters: parameters);
 
     try {
       final response = await _client
@@ -30,7 +31,9 @@ class ApiClient {
 
       final decoded = jsonDecode(response.body);
       if (decoded is! Map<String, dynamic>) {
-        throw const ApiException(message: 'Format data dari server tidak valid.');
+        throw const ApiException(
+          message: 'Format data dari server tidak valid.',
+        );
       }
 
       return decoded;

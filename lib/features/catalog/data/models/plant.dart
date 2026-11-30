@@ -110,7 +110,8 @@ class Plant {
         return _normalizeImageUrl(firstImage);
       }
       if (firstImage is Map<String, dynamic>) {
-        final imageUrl = _string(firstImage['url']) ?? _string(firstImage['image_url']);
+        final imageUrl =
+            _string(firstImage['url']) ?? _string(firstImage['image_url']);
         if (imageUrl != null) {
           return _normalizeImageUrl(imageUrl);
         }
@@ -138,7 +139,14 @@ class Plant {
   }
 
   static String? _firstImageFromGroups(Map<String, dynamic> groups) {
-    for (final group in const ['flower', 'habit', 'leaf', 'fruit', 'bark', 'other']) {
+    for (final group in const [
+      'flower',
+      'habit',
+      'leaf',
+      'fruit',
+      'bark',
+      'other',
+    ]) {
       final items = groups[group];
       if (items is List) {
         for (final item in items) {

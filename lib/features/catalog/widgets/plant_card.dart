@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/features/catalog/data/models/plant.dart';
+
 import 'plant_image.dart';
 
 class PlantCard extends StatelessWidget {
@@ -32,7 +33,8 @@ class PlantCard extends StatelessWidget {
                 plant.displayName,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                style: Theme.of(context).textTheme.titleSmall
+                    ?.copyWith(fontWeight: FontWeight.w700),
               ),
               if (plant.scientificName != null) ...[
                 const SizedBox(height: 4),
@@ -40,7 +42,8 @@ class PlantCard extends StatelessWidget {
                   plant.scientificName!,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic),
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(fontStyle: FontStyle.italic),
                 ),
               ],
               if (plant.family != null) ...[
@@ -49,7 +52,8 @@ class PlantCard extends StatelessWidget {
                   plant.family!,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(color: BaseColors.textSecondary),
+                  style: Theme.of(context).textTheme.labelSmall
+                      ?.copyWith(color: BaseColors.textSecondary),
                 ),
               ],
             ],

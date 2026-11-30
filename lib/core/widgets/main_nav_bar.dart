@@ -3,7 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 
 class MainNavBar extends StatelessWidget {
-  const MainNavBar({super.key, required this.currentIndex, required this.onTap});
+  const MainNavBar({
+    super.key,
+    required this.currentIndex,
+    required this.onTap,
+  });
 
   final int currentIndex;
   final ValueChanged<int> onTap;
