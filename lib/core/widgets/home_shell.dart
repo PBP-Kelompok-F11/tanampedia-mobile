@@ -18,8 +18,8 @@ class _HomeShellState extends State<HomeShell> {
   int _currentIndex = 0;
 
   static const List<Widget> _pages = [
-    JournalPage(),
     ForumPage(),
+    JournalPage(),
     CatalogPage(),
     QuizPage(),
   ];
@@ -28,7 +28,7 @@ class _HomeShellState extends State<HomeShell> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const MainAppBar(),
-      drawer: const MainDrawer(),
+      endDrawer: const MainDrawer(),
       body: IndexedStack(index: _currentIndex, children: _pages),
       bottomNavigationBar: MainNavBar(
         currentIndex: _currentIndex,
