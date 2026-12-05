@@ -76,7 +76,7 @@ Fitur augmented reality (AR) yang memungkinkan pengguna melihat tanaman dalam be
 git clone <repo-url>
 cd tanampedia-mobile
 flutter pub get
-dart run build_runner build --delete-conflicting-outputs
+dart run build_runner build
 ```
 
 ### Running
