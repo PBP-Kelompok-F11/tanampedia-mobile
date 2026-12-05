@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tanampedia/core/network/api_exception.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/features/catalog/data/catalog_repository.dart';
@@ -156,8 +156,7 @@ class _PlantDetailContent extends StatelessWidget {
 
   Widget _careSection() {
     final care = plant.care;
-    if (!care.hasValues)
-      return const Text('Data perawatan belum tersedia dari sumber API.');
+    if (!care.hasValues) return const Text('Data perawatan belum tersedia dari sumber API.');
     final cards = <Widget>[];
     _addCareCard(cards, 'Cahaya', care.light);
     _addCareCard(cards, 'Kelembapan udara', care.atmosphericHumidity);
