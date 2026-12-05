@@ -13,8 +13,8 @@ class MainNavBar extends StatelessWidget {
   final ValueChanged<int> onTap;
 
   static const List<IconData> _icons = [
-    Icons.menu_book_rounded,
     Icons.forum_rounded,
+    Icons.menu_book_rounded,
     Icons.grid_view_rounded,
     Icons.quiz_rounded,
   ];

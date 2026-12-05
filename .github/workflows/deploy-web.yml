@@ -33,7 +33,10 @@ jobs:
         run: flutter pub get
 
       - name: Build web
-        run: flutter build web --release --base-href "/${{ github.event.repository.name }}/"
+        run: >
+          flutter build web --release
+          --base-href "/${{ github.event.repository.name }}/"
+          --dart-define=API_BASE_URL=https://muhammad-fairus51-tanampedia.pws.cs.ui.ac.id
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
