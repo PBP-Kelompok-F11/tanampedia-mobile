@@ -11,6 +11,18 @@ class AuthGate extends StatelessWidget {
   Widget build(BuildContext context) {
     final status = context.watch<AuthController>().status;
 
+    // Logging out can happen from a page pushed on top of HomeShell (e.g.
+    // ProfilePage). Pop back to this route so that pushed page doesn't keep
+    // showing on top of AuthPage once it switches in below.
+    if (status == AuthStatus.unauthenticated) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final navigator = Navigator.maybeOf(context);
+        if (navigator != null && navigator.canPop()) {
+          navigator.popUntil((route) => route.isFirst);
+        }
+      });
+    }
+
     return switch (status) {
       AuthStatus.unknown => const Scaffold(
         body: Center(child: CircularProgressIndicator()),
