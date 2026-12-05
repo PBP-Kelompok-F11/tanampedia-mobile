@@ -85,6 +85,15 @@ class AuthController extends ChangeNotifier {
     }
   }
 
+  void clearError() {
+    if (errorMessage.isEmpty && fieldErrors == null) {
+      return;
+    }
+    errorMessage = '';
+    fieldErrors = null;
+    notifyListeners();
+  }
+
   Future<void> logout() async {
     final currentToken = token;
     if (currentToken != null) {
