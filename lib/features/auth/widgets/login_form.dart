@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/features/auth/state/auth_controller.dart';
+import 'package:tanampedia/features/auth/widgets/auth_error_banner.dart';
 import 'package:tanampedia/features/auth/widgets/auth_text_field.dart';
 
 class LoginForm extends StatefulWidget {
@@ -45,6 +46,7 @@ class _LoginFormState extends State<LoginForm> {
           AuthTextField(
             controller: _usernameController,
             label: 'Username',
+            prefixIcon: Icons.person_outline_rounded,
             errorText: auth.fieldErrors?['username']?.first,
             validator: (value) =>
                 (value == null || value.trim().isEmpty) ? 'Username wajib diisi.' : null,
@@ -54,16 +56,21 @@ class _LoginFormState extends State<LoginForm> {
             controller: _passwordController,
             label: 'Kata sandi',
             obscureText: true,
+            prefixIcon: Icons.lock_outline_rounded,
             errorText: auth.fieldErrors?['password']?.first,
             validator: (value) =>
                 (value == null || value.isEmpty) ? 'Kata sandi wajib diisi.' : null,
           ),
           if (auth.errorMessage.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            Text(auth.errorMessage, style: const TextStyle(color: BaseColors.error)),
+            const SizedBox(height: 16),
+            AuthErrorBanner(message: auth.errorMessage),
           ],
           const SizedBox(height: 24),
           FilledButton(
+            style: FilledButton.styleFrom(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+            ),
             onPressed: auth.isSubmitting ? null : () => _submit(auth),
             child: auth.isSubmitting
                 ? const SizedBox(

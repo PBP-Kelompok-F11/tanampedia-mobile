@@ -24,32 +24,64 @@ class _AuthPageState extends State<AuthPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: BaseColors.surface,
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SizedBox(height: 32),
-              Text(
-                'Tanampedia',
-                textAlign: TextAlign.center,
-                style: FontTheme.displayMedium.copyWith(color: BaseColors.primary700),
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Image.asset('assets/icons/tanampedia-logo.png', height: 56),
+                  const SizedBox(height: 20),
+                  Text(
+                    _isLogin ? 'Selamat datang kembali' : 'Buat akun baru',
+                    textAlign: TextAlign.center,
+                    style: FontTheme.headlineMedium.copyWith(color: BaseColors.textPrimary),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    _isLogin
+                        ? 'Masuk untuk lanjut berkebun bersama Tanampedia.'
+                        : 'Daftar untuk mulai mengumpulkan PediaPoint.',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(color: BaseColors.textSecondary),
+                  ),
+                  const SizedBox(height: 28),
+                  Container(
+                    padding: const EdgeInsets.all(24),
+                    decoration: BoxDecoration(
+                      color: BaseColors.raised,
+                      borderRadius: BorderRadius.circular(20),
+                      boxShadow: [
+                        BoxShadow(
+                          color: BaseColors.black10,
+                          blurRadius: 24,
+                          offset: const Offset(0, 8),
+                        ),
+                      ],
+                    ),
+                    child: _isLogin ? const LoginForm() : const RegisterForm(),
+                  ),
+                  const SizedBox(height: 20),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        _isLogin ? 'Belum punya akun?' : 'Sudah punya akun?',
+                        style: const TextStyle(color: BaseColors.textSecondary),
+                      ),
+                      TextButton(
+                        onPressed: _toggleMode,
+                        child: Text(_isLogin ? 'Daftar' : 'Masuk'),
+                      ),
+                    ],
+                  ),
+                ],
               ),
-              const SizedBox(height: 8),
-              Text(
-                _isLogin ? 'Masuk ke akunmu' : 'Buat akun baru',
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              const SizedBox(height: 32),
-              _isLogin ? const LoginForm() : const RegisterForm(),
-              const SizedBox(height: 16),
-              TextButton(
-                onPressed: _toggleMode,
-                child: Text(_isLogin ? 'Belum punya akun? Daftar' : 'Sudah punya akun? Masuk'),
-              ),
-            ],
+            ),
           ),
         ),
       ),
