@@ -9,20 +9,36 @@ class ApiClient {
 
   final http.Client _client;
 
+  Uri endpoint(String path, {Map<String, String>? queryParameters}) {
+    return Uri.parse('${ApiConstants.baseUrl}$path')
+        .replace(queryParameters: queryParameters);
+  }
+
+  Future<http.Response> send(http.Request request) async {
+    try {
+      return await _client
+          .send(request)
+          .then(http.Response.fromStream)
+          .timeout(const Duration(seconds: 8));
+    } on Exception {
+      throw const ApiException(
+        message: 'Tidak dapat terhubung ke server. Periksa koneksi internet.',
+      );
+    }
+  }
+
+  void close() => _client.close();
+
   Future<Map<String, dynamic>> getJson(
     String path, {
     Map<String, String>? queryParameters,
   }) async {
-    final parameters = <String, String>{};
-    if (queryParameters != null) {
-      parameters.addAll(queryParameters);
-    }
-    final uri = Uri.parse('${ApiConstants.baseUrl}$path').replace(queryParameters: parameters);
+    final uri = endpoint(path, queryParameters: queryParameters);
 
     try {
-      final response = await _client
-          .get(uri, headers: _headers)
-          .timeout(const Duration(seconds: 8));
+      final response = await send(
+        http.Request('GET', uri)..headers.addAll(_headers),
+      );
 
       if (response.statusCode < 200 || response.statusCode >= 300) {
         throw _mapHttpError(response.statusCode);
