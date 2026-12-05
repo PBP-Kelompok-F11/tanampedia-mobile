@@ -5,16 +5,18 @@ part 'profile.g.dart';
 @JsonSerializable()
 class Profile {
   const Profile({
-    required this.id,
     required this.username,
     required this.displayName,
     required this.pediaPoints,
     required this.level,
+    this.id,
     this.bio,
     this.profilePictureUrl,
   });
 
-  final int id;
+  // Absent from /api/auth/profile/'s own response (only present on
+  // /api/auth/profiles/<id>/), so this must stay nullable.
+  final int? id;
   final String username;
 
   @JsonKey(name: 'display_name')

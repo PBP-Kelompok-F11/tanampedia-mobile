@@ -33,7 +33,7 @@ class AuthController extends ChangeNotifier {
       profile = await _repository.getProfile(savedToken);
       token = savedToken;
       status = AuthStatus.authenticated;
-    } on ApiException {
+    } catch (_) {
       await prefs.remove(_tokenKey);
       status = AuthStatus.unauthenticated;
     }
@@ -79,6 +79,9 @@ class AuthController extends ChangeNotifier {
       errorMessage = error.message;
       fieldErrors = error.fieldErrors;
       return false;
+    } catch (_) {
+      errorMessage = 'Terjadi kesalahan tak terduga. Coba lagi.';
+      return false;
     } finally {
       isSubmitting = false;
       notifyListeners();
@@ -99,7 +102,7 @@ class AuthController extends ChangeNotifier {
     if (currentToken != null) {
       try {
         await _repository.logout(currentToken);
-      } on ApiException {
+      } catch (_) {
         // Clear the local session regardless so the user is never stuck logged in.
       }
     }
