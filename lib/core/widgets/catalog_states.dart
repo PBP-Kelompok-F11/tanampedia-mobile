@@ -1,8 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 
 class CatalogErrorState extends StatelessWidget {
-  const CatalogErrorState({required this.message, required this.onRetry, super.key});
+  const CatalogErrorState({
+    required this.message,
+    required this.onRetry,
+    super.key,
+  });
 
   final String message;
   final VoidCallback onRetry;
@@ -15,7 +19,11 @@ class CatalogErrorState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.cloud_off_rounded, size: 52, color: BaseColors.primary600),
+            const Icon(
+              Icons.cloud_off_rounded,
+              size: 52,
+              color: BaseColors.primary600,
+            ),
             const SizedBox(height: 12),
             Text(message, textAlign: TextAlign.center),
             const SizedBox(height: 16),
@@ -48,7 +56,11 @@ class CatalogEmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.local_florist_rounded, size: 52, color: BaseColors.primary400),
+            const Icon(
+              Icons.local_florist_rounded,
+              size: 52,
+              color: BaseColors.primary400,
+            ),
             const SizedBox(height: 12),
             Text(message, textAlign: TextAlign.center),
           ],

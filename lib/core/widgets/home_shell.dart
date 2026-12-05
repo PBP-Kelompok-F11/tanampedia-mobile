@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tanampedia/core/widgets/main_appbar.dart';
 import 'package:tanampedia/core/widgets/main_drawer.dart';
 import 'package:tanampedia/core/widgets/main_nav_bar.dart';
