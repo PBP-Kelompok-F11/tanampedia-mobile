@@ -12,21 +12,55 @@ class ApiClient {
   Future<Map<String, dynamic>> getJson(
     String path, {
     Map<String, String>? queryParameters,
+    String? token,
   }) async {
-    final parameters = <String, String>{};
-    if (queryParameters != null) {
-      parameters.addAll(queryParameters);
-    }
-    final uri = Uri.parse('${ApiConstants.baseUrl}$path')
-        .replace(queryParameters: parameters);
+    final uri = Uri.parse(
+      '${ApiConstants.baseUrl}$path',
+    ).replace(queryParameters: queryParameters);
 
+    return _send(() => _client.get(uri, headers: _headers(token)));
+  }
+
+  Future<Map<String, dynamic>> postJson(
+    String path, {
+    Map<String, dynamic>? body,
+    String? token,
+  }) async {
+    final uri = Uri.parse('${ApiConstants.baseUrl}$path');
+
+    return _send(
+      () => _client.post(
+        uri,
+        headers: _headers(token),
+        body: body == null ? null : jsonEncode(body),
+      ),
+    );
+  }
+
+  Future<Map<String, dynamic>> patchJson(
+    String path, {
+    Map<String, dynamic>? body,
+    String? token,
+  }) async {
+    final uri = Uri.parse('${ApiConstants.baseUrl}$path');
+
+    return _send(
+      () => _client.patch(
+        uri,
+        headers: _headers(token),
+        body: body == null ? null : jsonEncode(body),
+      ),
+    );
+  }
+
+  Future<Map<String, dynamic>> _send(
+    Future<http.Response> Function() request,
+  ) async {
     try {
-      final response = await _client
-          .get(uri, headers: _headers)
-          .timeout(const Duration(seconds: 8));
+      final response = await request().timeout(const Duration(seconds: 8));
 
       if (response.statusCode < 200 || response.statusCode >= 300) {
-        throw _mapHttpError(response.statusCode);
+        throw _mapErrorResponse(response);
       }
 
       final decoded = jsonDecode(response.body);
@@ -48,23 +82,87 @@ class ApiClient {
     }
   }
 
-  Map<String, String> get _headers {
+  Map<String, String> _headers(String? token) {
     return <String, String>{
       'Accept': 'application/json',
       'Content-Type': 'application/json',
+      if (token != null) 'Authorization': 'Token $token',
     };
+  }
+
+  ApiException _mapErrorResponse(http.Response response) {
+    final decoded = _tryDecode(response.body);
+
+    if (decoded is Map<String, dynamic>) {
+      final message = decoded['message'];
+      final detail = decoded['detail'];
+      if (message is String) {
+        return ApiException(
+          message: message,
+          statusCode: response.statusCode,
+          fieldErrors: _parseFieldErrors(decoded['errors']),
+        );
+      }
+      if (detail is String) {
+        return ApiException(message: detail, statusCode: response.statusCode);
+      }
+
+      // Some endpoints (e.g. profile edit validation) return a bare
+      // {"field": ["error", ...]} dict with no status/message/detail wrapper.
+      final bareFieldErrors = _parseFieldErrors(decoded);
+      if (bareFieldErrors != null) {
+        return ApiException(
+          message: 'Periksa kembali input kamu.',
+          statusCode: response.statusCode,
+          fieldErrors: bareFieldErrors,
+        );
+      }
+    }
+
+    return _mapHttpError(response.statusCode);
+  }
+
+  Map<String, List<String>>? _parseFieldErrors(dynamic errors) {
+    if (errors is! Map) {
+      return null;
+    }
+    final result = <String, List<String>>{};
+    for (final entry in errors.entries) {
+      final field = entry.key.toString();
+      final rawMessages = entry.value;
+      if (rawMessages is! List) {
+        continue;
+      }
+      result[field] = rawMessages
+          .map((item) {
+            if (item is Map && item['message'] is String) {
+              return item['message'] as String;
+            }
+            return item.toString();
+          })
+          .toList();
+    }
+    return result.isEmpty ? null : result;
+  }
+
+  dynamic _tryDecode(String body) {
+    try {
+      return jsonDecode(body);
+    } on FormatException {
+      return null;
+    }
   }
 
   ApiException _mapHttpError(int statusCode) {
     if (statusCode == 401 || statusCode == 403) {
       return ApiException(
-        message: 'Akses ke katalog ditolak oleh server.',
+        message: 'Akses ditolak oleh server.',
         statusCode: statusCode,
       );
     }
     if (statusCode == 404) {
       return ApiException(
-        message: 'Data katalog tidak ditemukan.',
+        message: 'Data tidak ditemukan.',
         statusCode: statusCode,
       );
     }
@@ -75,7 +173,7 @@ class ApiClient {
       );
     }
     return ApiException(
-      message: 'Server katalog sedang mengalami kendala.',
+      message: 'Server sedang mengalami kendala.',
       statusCode: statusCode,
     );
   }

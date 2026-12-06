@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
-import 'package:tanampedia/features/auth/pages/auth_page.dart';
+import 'package:tanampedia/features/auth/state/auth_controller.dart';
 import 'package:tanampedia/features/leaderboard/pages/leaderboard_page.dart';
 import 'package:tanampedia/features/profile/pages/profile_page.dart';
 
@@ -26,9 +27,12 @@ class MainDrawer extends StatelessWidget {
               onTap: () => _navigate(context, const ProfilePage()),
             ),
             ListTile(
-              leading: const Icon(Icons.login_rounded),
-              title: const Text('Auth'),
-              onTap: () => _navigate(context, const AuthPage()),
+              leading: const Icon(Icons.logout_rounded),
+              title: const Text('Logout'),
+              onTap: () {
+                Navigator.of(context).pop();
+                context.read<AuthController>().logout();
+              },
             ),
           ],
         ),
