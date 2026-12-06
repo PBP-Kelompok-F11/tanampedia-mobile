@@ -40,4 +40,16 @@ class AuthApi {
   Future<Map<String, dynamic>> getProfile(String token) {
     return _client.getJson(ApiConstants.authProfilePath, token: token);
   }
+
+  Future<Map<String, dynamic>> updateProfile({
+    required int id,
+    required String token,
+    required Map<String, dynamic> body,
+  }) {
+    return _client.patchJson(
+      ApiConstants.authProfileDetailPath(id),
+      body: body,
+      token: token,
+    );
+  }
 }

@@ -37,6 +37,22 @@ class ApiClient {
     );
   }
 
+  Future<Map<String, dynamic>> patchJson(
+    String path, {
+    Map<String, dynamic>? body,
+    String? token,
+  }) async {
+    final uri = Uri.parse('${ApiConstants.baseUrl}$path');
+
+    return _send(
+      () => _client.patch(
+        uri,
+        headers: _headers(token),
+        body: body == null ? null : jsonEncode(body),
+      ),
+    );
+  }
+
   Future<Map<String, dynamic>> _send(
     Future<http.Response> Function() request,
   ) async {
@@ -87,6 +103,17 @@ class ApiClient {
       }
       if (detail is String) {
         return ApiException(message: detail, statusCode: response.statusCode);
+      }
+
+      // Some endpoints (e.g. profile edit validation) return a bare
+      // {"field": ["error", ...]} dict with no status/message/detail wrapper.
+      final bareFieldErrors = _parseFieldErrors(decoded);
+      if (bareFieldErrors != null) {
+        return ApiException(
+          message: 'Periksa kembali input kamu.',
+          statusCode: response.statusCode,
+          fieldErrors: bareFieldErrors,
+        );
       }
     }
 

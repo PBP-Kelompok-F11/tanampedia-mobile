@@ -36,6 +36,25 @@ class AuthRepository {
     return Profile.fromJson(json);
   }
 
+  Future<Profile> updateProfile({
+    required int id,
+    required String token,
+    required String displayName,
+    required String bio,
+    required String profilePictureUrl,
+  }) async {
+    final json = await _api.updateProfile(
+      id: id,
+      token: token,
+      body: {
+        'display_name': displayName,
+        'bio': bio,
+        'profile_picture_url': profilePictureUrl,
+      },
+    );
+    return Profile.fromJson(json);
+  }
+
   String _extractToken(Map<String, dynamic> json) {
     final token = json['token'];
     if (token is String && token.isNotEmpty) {

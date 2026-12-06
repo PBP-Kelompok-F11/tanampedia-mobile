@@ -88,6 +88,46 @@ class AuthController extends ChangeNotifier {
     }
   }
 
+  Future<bool> updateProfile({
+    required String displayName,
+    required String bio,
+    required String profilePictureUrl,
+  }) async {
+    final currentToken = token;
+    final currentId = profile?.id;
+    if (currentToken == null || currentId == null) {
+      errorMessage = 'Sesi tidak valid. Silakan login kembali.';
+      notifyListeners();
+      return false;
+    }
+
+    isSubmitting = true;
+    errorMessage = '';
+    fieldErrors = null;
+    notifyListeners();
+
+    try {
+      profile = await _repository.updateProfile(
+        id: currentId,
+        token: currentToken,
+        displayName: displayName,
+        bio: bio,
+        profilePictureUrl: profilePictureUrl,
+      );
+      return true;
+    } on ApiException catch (error) {
+      errorMessage = error.message;
+      fieldErrors = error.fieldErrors;
+      return false;
+    } catch (_) {
+      errorMessage = 'Terjadi kesalahan tak terduga. Coba lagi.';
+      return false;
+    } finally {
+      isSubmitting = false;
+      notifyListeners();
+    }
+  }
+
   void clearError() {
     if (errorMessage.isEmpty && fieldErrors == null) {
       return;
