@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 
-class AuthTextField extends StatelessWidget {
-  const AuthTextField({
+class AppTextField extends StatelessWidget {
+  const AppTextField({
     required this.controller,
     required this.label,
     super.key,
@@ -11,6 +11,7 @@ class AuthTextField extends StatelessWidget {
     this.validator,
     this.errorText,
     this.prefixIcon,
+    this.maxLines = 1,
   });
 
   final TextEditingController controller;
@@ -20,6 +21,7 @@ class AuthTextField extends StatelessWidget {
   final String? Function(String?)? validator;
   final String? errorText;
   final IconData? prefixIcon;
+  final int maxLines;
 
   OutlineInputBorder _border(Color color) {
     return OutlineInputBorder(
@@ -35,6 +37,7 @@ class AuthTextField extends StatelessWidget {
       obscureText: obscureText,
       keyboardType: keyboardType,
       validator: validator,
+      maxLines: obscureText ? 1 : maxLines,
       style: const TextStyle(color: BaseColors.textPrimary),
       decoration: InputDecoration(
         labelText: label,

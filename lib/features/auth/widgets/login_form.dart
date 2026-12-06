@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
+import 'package:tanampedia/core/widgets/app_error_banner.dart';
+import 'package:tanampedia/core/widgets/app_text_field.dart';
 import 'package:tanampedia/features/auth/state/auth_controller.dart';
-import 'package:tanampedia/features/auth/widgets/auth_error_banner.dart';
-import 'package:tanampedia/features/auth/widgets/auth_text_field.dart';
 
 class LoginForm extends StatefulWidget {
   const LoginForm({super.key});
@@ -43,7 +43,7 @@ class _LoginFormState extends State<LoginForm> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          AuthTextField(
+          AppTextField(
             controller: _usernameController,
             label: 'Username',
             prefixIcon: Icons.person_outline_rounded,
@@ -52,7 +52,7 @@ class _LoginFormState extends State<LoginForm> {
                 (value == null || value.trim().isEmpty) ? 'Username wajib diisi.' : null,
           ),
           const SizedBox(height: 16),
-          AuthTextField(
+          AppTextField(
             controller: _passwordController,
             label: 'Kata sandi',
             obscureText: true,
@@ -63,7 +63,7 @@ class _LoginFormState extends State<LoginForm> {
           ),
           if (auth.errorMessage.isNotEmpty) ...[
             const SizedBox(height: 16),
-            AuthErrorBanner(message: auth.errorMessage),
+            AppErrorBanner(message: auth.errorMessage),
           ],
           const SizedBox(height: 24),
           FilledButton(

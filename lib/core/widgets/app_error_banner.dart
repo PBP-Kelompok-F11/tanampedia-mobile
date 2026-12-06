@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 
-class AuthErrorBanner extends StatelessWidget {
-  const AuthErrorBanner({required this.message, super.key});
+class AppErrorBanner extends StatelessWidget {
+  const AppErrorBanner({required this.message, super.key});
 
   final String message;
 
