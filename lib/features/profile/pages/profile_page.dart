@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/core/themes/font_theme.dart';
+import 'package:tanampedia/core/widgets/profile_avatar.dart';
 import 'package:tanampedia/features/auth/state/auth_controller.dart';
 import 'package:tanampedia/features/profile/pages/edit_profile_page.dart';
 
@@ -23,7 +24,7 @@ class ProfilePage extends StatelessWidget {
           padding: const EdgeInsets.all(24),
           child: Column(
             children: [
-              _ProfileAvatar(imageUrl: profile.profilePictureUrl),
+              ProfileAvatar(imageUrl: profile.profilePictureUrl, radius: 48),
               const SizedBox(height: 16),
               Text(profile.displayName, style: FontTheme.headlineMedium),
               Text(
@@ -69,64 +70,6 @@ class ProfilePage extends StatelessWidget {
         ),
       ),
     );
-  }
-}
-
-const _avatarRadius = 48.0;
-
-class _ProfileAvatar extends StatefulWidget {
-  const _ProfileAvatar({required this.imageUrl});
-
-  final String? imageUrl;
-
-  @override
-  State<_ProfileAvatar> createState() => _ProfileAvatarState();
-}
-
-class _ProfileAvatarState extends State<_ProfileAvatar> {
-  bool _failedToLoad = false;
-
-  @override
-  void didUpdateWidget(covariant _ProfileAvatar oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.imageUrl != widget.imageUrl) {
-      _failedToLoad = false;
-    }
-  }
-
-  bool get _hasImage =>
-      !_failedToLoad && widget.imageUrl != null && widget.imageUrl!.trim().isNotEmpty;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: _avatarRadius * 2,
-      height: _avatarRadius * 2,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: BaseColors.primary100,
-        border: Border.all(color: BaseColors.primary200, width: 2),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: _hasImage
-          ? Image.network(
-              widget.imageUrl!,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) {
-                WidgetsBinding.instance.addPostFrameCallback((_) {
-                  if (mounted) {
-                    setState(() => _failedToLoad = true);
-                  }
-                });
-                return _placeholderIcon();
-              },
-            )
-          : _placeholderIcon(),
-    );
-  }
-
-  Widget _placeholderIcon() {
-    return Icon(Icons.person_rounded, size: _avatarRadius, color: BaseColors.primary700);
   }
 }
 
