@@ -41,7 +41,7 @@
 
 ### Authentication
 
-Mengelola seluruh siklus akun pengguna, yaitu register, login, dan logout. Modul ini mendukung **Google OAuth** untuk kemudahan login, dengan fallback register dan login manual (email dan kata sandi) bagi pengguna yang tidak menggunakan akun Google. Modul ini juga menyediakan halaman profil yang menampilkan progres pengguna secara keseluruhan, yaitu pengalaman (XP) dan **PediaPoint**. PediaPoint merupakan poin yang terkumpul dari keaktifan pengguna di seluruh modul lain, seperti upvote jawaban forum, like pada journal, dan jawaban kuis yang benar, sehingga menjadi representasi kontribusi pengguna di Tanampedia.
+Mengelola seluruh siklus akun pengguna, yaitu register, login, dan logout. Modul ini mendukung **Google OAuth** untuk kemudahan login, dengan fallback register dan login manual (username dan kata sandi) bagi pengguna yang tidak menggunakan akun Google. Modul ini juga menyediakan halaman profil yang menampilkan progres pengguna secara keseluruhan, yaitu **PediaPoint** dan level. PediaPoint merupakan poin yang terkumpul dari keaktifan pengguna di seluruh modul lain, seperti upvote jawaban forum, like pada journal, dan jawaban kuis yang benar, sedangkan level adalah predikat yang ditentukan dari jumlah PediaPoint tersebut, sehingga keduanya menjadi representasi kontribusi pengguna di Tanampedia.
 
 ### Q&A Forum
 
@@ -76,6 +76,7 @@ Fitur augmented reality (AR) yang memungkinkan pengguna melihat tanaman dalam be
 git clone <repo-url>
 cd tanampedia-mobile
 flutter pub get
+dart run build_runner build
 ```
 
 ### Running

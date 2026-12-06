@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/core/themes/font_theme.dart';
+import 'package:tanampedia/core/widgets/profile_avatar.dart';
+import 'package:tanampedia/features/auth/state/auth_controller.dart';
 
 class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
   const MainAppBar({super.key});
@@ -10,6 +13,8 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
+    final profilePictureUrl = context.watch<AuthController>().profile?.profilePictureUrl;
+
     return AppBar(
       automaticallyImplyLeading: false,
       actions: [SizedBox.shrink()],
@@ -31,11 +36,7 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
           IconButton(
             onPressed: () => Scaffold.of(context).openEndDrawer(),
             tooltip: 'Open profile menu',
-            icon: const CircleAvatar(
-              radius: 18,
-              backgroundColor: BaseColors.primary100,
-              child: Icon(Icons.person_rounded, color: BaseColors.primary700),
-            ),
+            icon: ProfileAvatar(imageUrl: profilePictureUrl, radius: 18),
           ),
         ],
       ),
