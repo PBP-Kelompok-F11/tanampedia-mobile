@@ -35,21 +35,23 @@ class _ProfileAvatarState extends State<ProfileAvatar> {
         color: BaseColors.primary100,
         border: Border.all(color: BaseColors.primary200, width: 2),
       ),
-      clipBehavior: Clip.antiAlias,
-      child: _hasImage
-          ? Image.network(
-              widget.imageUrl!,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) {
-                WidgetsBinding.instance.addPostFrameCallback((_) {
-                  if (mounted) {
-                    setState(() => _failedToLoad = true);
-                  }
-                });
-                return _placeholderIcon();
-              },
-            )
-          : _placeholderIcon(),
+      child: ClipOval(
+        child: _hasImage
+            ? Image.network(
+                widget.imageUrl!,
+                fit: BoxFit.cover,
+                filterQuality: FilterQuality.high,
+                errorBuilder: (context, error, stackTrace) {
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    if (mounted) {
+                      setState(() => _failedToLoad = true);
+                    }
+                  });
+                  return _placeholderIcon();
+                },
+              )
+            : _placeholderIcon(),
+      ),
     );
   }
 
