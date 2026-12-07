@@ -18,7 +18,12 @@ abstract final class ArboretumModels {
     defaultValue: 'https://pbp-kelompok-f11.github.io/tanampedia-mobile/models/',
   );
 
-  static const List<ArboretumModel> all = [];
+  static const List<ArboretumModel> all = [
+    ArboretumModel(
+      slug: 'monstera-deliciosa',
+      fileName: 'swiss-cheese-plant.glb',
+    ),
+  ];
 
   static ArboretumModel? forSlug(String slug) {
     for (final model in all) {
