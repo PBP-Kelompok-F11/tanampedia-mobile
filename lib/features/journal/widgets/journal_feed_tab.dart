@@ -5,7 +5,6 @@ import 'package:tanampedia/features/journal/data/journal_repository.dart';
 import 'package:tanampedia/features/journal/pages/journal_detail_page.dart';
 import 'package:tanampedia/features/journal/pages/journal_entry_form_page.dart';
 import 'package:tanampedia/features/journal/pages/journal_form_page.dart';
-import 'package:tanampedia/features/journal/pages/journal_sign_in.dart';
 import 'package:tanampedia/features/journal/state/journal_controller.dart';
 import 'package:tanampedia/features/journal/widgets/journal_badges.dart';
 import 'package:tanampedia/features/journal/widgets/journal_card.dart';
@@ -95,12 +94,6 @@ class _JournalFeedTabState extends State<JournalFeedTab>
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(error.message),
-        action: error is JournalAuthException
-            ? SnackBarAction(
-                label: 'Masuk',
-                onPressed: () => openJournalSignIn(context, _controller),
-              )
-            : null,
       ),
     );
   }
@@ -323,10 +316,8 @@ class _JournalFeedTabState extends State<JournalFeedTab>
     if (_feed.needsSignIn) {
       return _FeedMessage(
         icon: Icons.lock_outline_rounded,
-        title: 'Masuk untuk membuka jurnal',
-        description: 'Gunakan akun Tanampedia untuk membaca dan mencatat perkembangan tanaman.',
-        action: 'Masuk',
-        onAction: () => openJournalSignIn(context, _controller),
+        title: 'Sesi login diperlukan',
+        description: 'Login ke aplikasi untuk membaca dan mengelola jurnal.',
       );
     }
     if (_feed.error case final message?) {
