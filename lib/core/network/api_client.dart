@@ -9,14 +9,32 @@ class ApiClient {
 
   final http.Client _client;
 
+  Uri endpoint(String path, {Map<String, String>? queryParameters}) {
+    return Uri.parse('${ApiConstants.baseUrl}$path')
+        .replace(queryParameters: queryParameters);
+  }
+
+  Future<http.Response> send(http.Request request) async {
+    try {
+      return await _client
+          .send(request)
+          .then(http.Response.fromStream)
+          .timeout(const Duration(seconds: 8));
+    } on Exception {
+      throw const ApiException(
+        message: 'Tidak dapat terhubung ke server. Periksa koneksi internet.',
+      );
+    }
+  }
+
+  void close() => _client.close();
+
   Future<Map<String, dynamic>> getJson(
     String path, {
     Map<String, String>? queryParameters,
     String? token,
   }) async {
-    final uri = Uri.parse(
-      '${ApiConstants.baseUrl}$path',
-    ).replace(queryParameters: queryParameters);
+    final uri = endpoint(path, queryParameters: queryParameters);
 
     return _send(() => _client.get(uri, headers: _headers(token)));
   }
@@ -26,9 +44,8 @@ class ApiClient {
     Map<String, String>? queryParameters,
     String? token,
   }) async {
-    final uri = Uri.parse(
-      '${ApiConstants.baseUrl}$path',
-    ).replace(queryParameters: queryParameters);
+    final uri = Uri.parse('${ApiConstants.baseUrl}$path')
+        .replace(queryParameters: queryParameters);
 
     return _sendList(() => _client.get(uri, headers: _headers(token)));
   }
@@ -156,14 +173,12 @@ class ApiClient {
       if (rawMessages is! List) {
         continue;
       }
-      result[field] = rawMessages
-          .map((item) {
-            if (item is Map && item['message'] is String) {
-              return item['message'] as String;
-            }
-            return item.toString();
-          })
-          .toList();
+      result[field] = rawMessages.map((item) {
+        if (item is Map && item['message'] is String) {
+          return item['message'] as String;
+        }
+        return item.toString();
+      }).toList();
     }
     return result.isEmpty ? null : result;
   }
