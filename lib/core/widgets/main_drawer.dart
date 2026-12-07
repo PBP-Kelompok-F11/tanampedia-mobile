@@ -37,6 +37,13 @@ class MainDrawer extends StatelessWidget {
                     onTap: () => _navigate(context, '/leaderboard'),
                   ),
                   _DrawerMenuItem(
+                    icon: Icons.view_in_ar_rounded,
+                    iconColor: const Color(0xFF6D28D9),
+                    iconBackground: const Color(0xFFEDE9FE),
+                    label: 'ARboretum',
+                    onTap: () => _navigate(context, '/arboretum'),
+                  ),
+                  _DrawerMenuItem(
                     icon: Icons.person_rounded,
                     iconColor: BaseColors.blue700,
                     iconBackground: BaseColors.blue100,
