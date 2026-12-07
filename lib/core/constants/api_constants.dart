@@ -17,6 +17,8 @@ abstract final class ApiConstants {
   static const String authProfilePath = '/api/auth/profile/';
   static const String authProfilesPath = '/api/auth/profiles/';
   static const String forumQuestionsPath = '/api/forum/question/';
+  static const String quizTodayPath = '/api/v1/quiz/';
+  static const String quizAnswerPath = '/api/v1/quiz/jawab/';
 
   static String authProfileDetailPath(int id) {
     return '$authProfilesPath$id/';
