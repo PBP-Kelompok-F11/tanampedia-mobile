@@ -1,10 +1,10 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/core/themes/font_theme.dart';
 import 'package:tanampedia/core/widgets/profile_avatar.dart';
 import 'package:tanampedia/features/auth/state/auth_controller.dart';
-import 'package:tanampedia/features/profile/pages/edit_profile_page.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -51,11 +51,7 @@ class ProfilePage extends StatelessWidget {
               ),
               const SizedBox(height: 32),
               FilledButton.tonalIcon(
-                onPressed: () {
-                  Navigator.of(
-                    context,
-                  ).push(MaterialPageRoute(builder: (_) => const EditProfilePage()));
-                },
+                onPressed: () => context.push('/profile/edit'),
                 icon: const Icon(Icons.edit_rounded),
                 label: const Text('Edit Profil'),
               ),
