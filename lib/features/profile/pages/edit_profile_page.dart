@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
@@ -45,7 +46,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
       profilePictureUrl: _photoUrlController.text.trim(),
     );
     if (success && mounted) {
-      Navigator.of(context).pop();
+      context.pop();
     }
   }
 
