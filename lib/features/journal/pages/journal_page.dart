@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/features/journal/pages/journal_form_page.dart';
 import 'package:tanampedia/features/journal/state/journal_controller.dart';
@@ -13,7 +13,8 @@ class JournalPage extends StatefulWidget {
   State<JournalPage> createState() => _JournalPageState();
 }
 
-class _JournalPageState extends State<JournalPage> with SingleTickerProviderStateMixin {
+class _JournalPageState extends State<JournalPage>
+    with SingleTickerProviderStateMixin {
   late final JournalController _controller;
   late final TabController _tabs;
   int _index = 0;

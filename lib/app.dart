@@ -1,16 +1,48 @@
-import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import 'package:tanampedia/core/themes/app_theme.dart';
-import 'package:tanampedia/core/widgets/home_shell.dart';
+import 'package:tanampedia/core/widgets/web_phone_frame.dart';
+import 'package:tanampedia/features/auth/state/auth_controller.dart';
+import 'package:tanampedia/services/router_service.dart';
 
-class App extends StatelessWidget {
+class App extends StatefulWidget {
   const App({super.key});
 
   @override
+  State<App> createState() => _AppState();
+}
+
+class _AppState extends State<App> {
+  late final AuthController _authController;
+  late final GoRouter _router;
+
+  @override
+  void initState() {
+    super.initState();
+    _authController = AuthController()..bootstrap();
+    _router = RouterService.createRouter(_authController);
+  }
+
+  @override
+  void dispose() {
+    _authController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      home: const HomeShell(),
+    return ChangeNotifierProvider.value(
+      value: _authController,
+      child: MaterialApp.router(
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        builder: (context, child) => WebPhoneFrame(
+          // ignore: deprecated_member_use
+          child: MaterialUiCompatibilityBridge(child: child!),
+        ),
+        routerConfig: _router,
+      ),
     );
   }
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tanampedia/core/network/api_exception.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/features/catalog/data/catalog_repository.dart';
@@ -75,7 +75,10 @@ class _CatalogDetailPageState extends State<CatalogDetailPage> {
             children: [
               Text(_error!, textAlign: TextAlign.center),
               const SizedBox(height: 16),
-              FilledButton(onPressed: _loadDetail, child: const Text('Coba lagi')),
+              FilledButton(
+                onPressed: _loadDetail,
+                child: const Text('Coba lagi'),
+              ),
             ],
           ),
         ),
@@ -102,9 +105,15 @@ class _PlantDetailContent extends StatelessWidget {
         children: [
           PlantImage(url: plant.imageUrl, borderRadius: 22),
           const SizedBox(height: 20),
-          Text(plant.displayName, style: Theme.of(context).textTheme.headlineMedium),
+          Text(
+            plant.displayName,
+            style: Theme.of(context).textTheme.headlineMedium,
+          ),
           if (plant.scientificName != null)
-            Text(plant.scientificName!, style: const TextStyle(fontStyle: FontStyle.italic)),
+            Text(
+              plant.scientificName!,
+              style: const TextStyle(fontStyle: FontStyle.italic),
+            ),
           if (plant.family != null) _infoLine('Famili', plant.family!),
           const SizedBox(height: 24),
           _sectionTitle(context, 'Taksonomi'),
@@ -137,7 +146,9 @@ class _PlantDetailContent extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
-          children: values.entries.map((entry) => _infoLine(entry.key, entry.value)).toList(),
+          children: values.entries
+              .map((entry) => _infoLine(entry.key, entry.value))
+              .toList(),
         ),
       ),
     );
@@ -145,7 +156,9 @@ class _PlantDetailContent extends StatelessWidget {
 
   Widget _careSection() {
     final care = plant.care;
-    if (!care.hasValues) return const Text('Data perawatan belum tersedia dari sumber API.');
+    if (!care.hasValues) {
+      return const Text('Data perawatan belum tersedia dari sumber API.');
+    }
     final cards = <Widget>[];
     _addCareCard(cards, 'Cahaya', care.light);
     _addCareCard(cards, 'Kelembapan udara', care.atmosphericHumidity);
@@ -153,14 +166,16 @@ class _PlantDetailContent extends StatelessWidget {
     _addCareCard(cards, 'Salinitas tanah', care.soilSalinity);
     _addCareCard(cards, 'Kelembapan tanah', care.soilHumidity);
     if (care.bloomMonths.isNotEmpty) {
-      cards.add(Card(
-        elevation: 0,
-        color: BaseColors.primary50,
-        child: ListTile(
-          title: const Text('Bulan berbunga'),
-          subtitle: Text(care.bloomMonths.join(', ')),
+      cards.add(
+        Card(
+          elevation: 0,
+          color: BaseColors.primary50,
+          child: ListTile(
+            title: const Text('Bulan berbunga'),
+            subtitle: Text(care.bloomMonths.join(', ')),
+          ),
         ),
-      ));
+      );
     }
     return Column(children: cards);
   }
@@ -182,7 +197,13 @@ class _PlantDetailContent extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(width: 110, child: Text(label, style: const TextStyle(color: BaseColors.textSecondary))),
+          SizedBox(
+            width: 110,
+            child: Text(
+              label,
+              style: const TextStyle(color: BaseColors.textSecondary),
+            ),
+          ),
           Expanded(child: Text(value)),
         ],
       ),

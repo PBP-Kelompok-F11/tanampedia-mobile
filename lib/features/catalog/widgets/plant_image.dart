@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 
 class PlantImage extends StatelessWidget {
@@ -36,12 +36,19 @@ class PlantImage extends StatelessWidget {
   }
 
   Widget _placeholder({bool loading = false}) {
-    Widget content = const Icon(Icons.local_florist_rounded, size: 42, color: BaseColors.primary600);
+    Widget content = const Icon(
+      Icons.local_florist_rounded,
+      size: 42,
+      color: BaseColors.primary600,
+    );
     if (loading) {
       content = const SizedBox(
         width: 28,
         height: 28,
-        child: CircularProgressIndicator(strokeWidth: 2.5, color: BaseColors.primary600),
+        child: CircularProgressIndicator(
+          strokeWidth: 2.5,
+          color: BaseColors.primary600,
+        ),
       );
     }
     return Container(
