@@ -14,8 +14,9 @@ class Profile {
     this.profilePictureUrl,
   });
 
-  // Absent from /api/auth/profile/'s own response (only present on
-  // /api/auth/profiles/<id>/), so this must stay nullable.
+  // Absent from /api/auth/profile/'s own response (present on
+  // /api/auth/profiles/ and /api/auth/profiles/<id>/), so this must stay
+  // nullable.
   final int? id;
   final String username;
 
