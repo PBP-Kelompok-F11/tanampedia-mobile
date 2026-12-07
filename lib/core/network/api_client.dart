@@ -9,16 +9,45 @@ class ApiClient {
 
   final http.Client _client;
 
+  Uri endpoint(String path, {Map<String, String>? queryParameters}) {
+    return Uri.parse('${ApiConstants.baseUrl}$path')
+        .replace(queryParameters: queryParameters);
+  }
+
+  Future<http.Response> send(http.Request request) async {
+    try {
+      return await _client
+          .send(request)
+          .then(http.Response.fromStream)
+          .timeout(const Duration(seconds: 8));
+    } on Exception {
+      throw const ApiException(
+        message: 'Tidak dapat terhubung ke server. Periksa koneksi internet.',
+      );
+    }
+  }
+
+  void close() => _client.close();
+
   Future<Map<String, dynamic>> getJson(
     String path, {
     Map<String, String>? queryParameters,
     String? token,
   }) async {
-    final uri = Uri.parse(
-      '${ApiConstants.baseUrl}$path',
-    ).replace(queryParameters: queryParameters);
+    final uri = endpoint(path, queryParameters: queryParameters);
 
     return _send(() => _client.get(uri, headers: _headers(token)));
+  }
+
+  Future<List<dynamic>> getJsonList(
+    String path, {
+    Map<String, String>? queryParameters,
+    String? token,
+  }) async {
+    final uri = Uri.parse('${ApiConstants.baseUrl}$path')
+        .replace(queryParameters: queryParameters);
+
+    return _sendList(() => _client.get(uri, headers: _headers(token)));
   }
 
   Future<Map<String, dynamic>> postJson(
@@ -56,6 +85,24 @@ class ApiClient {
   Future<Map<String, dynamic>> _send(
     Future<http.Response> Function() request,
   ) async {
+    final decoded = await _sendDecoded(request);
+    if (decoded is! Map<String, dynamic>) {
+      throw const ApiException(message: 'Format data dari server tidak valid.');
+    }
+    return decoded;
+  }
+
+  Future<List<dynamic>> _sendList(
+    Future<http.Response> Function() request,
+  ) async {
+    final decoded = await _sendDecoded(request);
+    if (decoded is! List<dynamic>) {
+      throw const ApiException(message: 'Format data dari server tidak valid.');
+    }
+    return decoded;
+  }
+
+  Future<dynamic> _sendDecoded(Future<http.Response> Function() request) async {
     try {
       final response = await request().timeout(const Duration(seconds: 8));
 
@@ -133,14 +180,12 @@ class ApiClient {
       if (rawMessages is! List) {
         continue;
       }
-      result[field] = rawMessages
-          .map((item) {
-            if (item is Map && item['message'] is String) {
-              return item['message'] as String;
-            }
-            return item.toString();
-          })
-          .toList();
+      result[field] = rawMessages.map((item) {
+        if (item is Map && item['message'] is String) {
+          return item['message'] as String;
+        }
+        return item.toString();
+      }).toList();
     }
     return result.isEmpty ? null : result;
   }

@@ -1,8 +1,8 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/core/widgets/catalog_states.dart';
 import 'package:tanampedia/features/catalog/data/models/plant.dart';
-import 'package:tanampedia/features/catalog/pages/catalog_detail_page.dart';
 import 'package:tanampedia/features/catalog/state/catalog_controller.dart';
 import 'package:tanampedia/features/catalog/widgets/catalog_sort_sheet.dart';
 import 'package:tanampedia/features/catalog/widgets/plant_card.dart';
@@ -197,9 +197,6 @@ class _CatalogPageState extends State<CatalogPage> {
 
   void _openDetail(Plant plant) {
     if (plant.slug.isEmpty) return;
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => CatalogDetailPage(slug: plant.slug)),
-    );
+    context.go('/catalog/${plant.slug}');
   }
 }
