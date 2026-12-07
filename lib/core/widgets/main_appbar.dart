@@ -19,6 +19,10 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
       automaticallyImplyLeading: false,
       actions: [SizedBox.shrink()],
       titleSpacing: 16,
+      elevation: 4,
+      scrolledUnderElevation: 4,
+      shadowColor: BaseColors.black30,
+      surfaceTintColor: Colors.transparent,
       title: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
