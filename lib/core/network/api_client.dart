@@ -21,6 +21,18 @@ class ApiClient {
     return _send(() => _client.get(uri, headers: _headers(token)));
   }
 
+  Future<List<dynamic>> getJsonList(
+    String path, {
+    Map<String, String>? queryParameters,
+    String? token,
+  }) async {
+    final uri = Uri.parse(
+      '${ApiConstants.baseUrl}$path',
+    ).replace(queryParameters: queryParameters);
+
+    return _sendList(() => _client.get(uri, headers: _headers(token)));
+  }
+
   Future<Map<String, dynamic>> postJson(
     String path, {
     Map<String, dynamic>? body,
@@ -56,6 +68,24 @@ class ApiClient {
   Future<Map<String, dynamic>> _send(
     Future<http.Response> Function() request,
   ) async {
+    final decoded = await _sendDecoded(request);
+    if (decoded is! Map<String, dynamic>) {
+      throw const ApiException(message: 'Format data dari server tidak valid.');
+    }
+    return decoded;
+  }
+
+  Future<List<dynamic>> _sendList(
+    Future<http.Response> Function() request,
+  ) async {
+    final decoded = await _sendDecoded(request);
+    if (decoded is! List<dynamic>) {
+      throw const ApiException(message: 'Format data dari server tidak valid.');
+    }
+    return decoded;
+  }
+
+  Future<dynamic> _sendDecoded(Future<http.Response> Function() request) async {
     try {
       final response = await request().timeout(const Duration(seconds: 8));
 
@@ -63,12 +93,7 @@ class ApiClient {
         throw _mapErrorResponse(response);
       }
 
-      final decoded = jsonDecode(response.body);
-      if (decoded is! Map<String, dynamic>) {
-        throw const ApiException(message: 'Format data dari server tidak valid.');
-      }
-
-      return decoded;
+      return jsonDecode(response.body);
     } on ApiException {
       rethrow;
     } on FormatException {
