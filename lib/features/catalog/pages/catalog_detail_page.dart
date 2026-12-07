@@ -156,9 +156,7 @@ class _PlantDetailContent extends StatelessWidget {
 
   Widget _careSection() {
     final care = plant.care;
-    if (!care.hasValues) {
-      return const Text('Data perawatan belum tersedia dari sumber API.');
-    }
+    if (!care.hasValues) return const Text('Data perawatan belum tersedia dari sumber API.');
     final cards = <Widget>[];
     _addCareCard(cards, 'Cahaya', care.light);
     _addCareCard(cards, 'Kelembapan udara', care.atmosphericHumidity);

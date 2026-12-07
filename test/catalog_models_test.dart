@@ -15,9 +15,7 @@ void main() {
   test('reads image_url from main_species response', () {
     final plant = Plant.fromJson({
       'slug': 'rosa',
-      'main_species': {
-        'image_url': 'https://images.example/rose.jpg',
-      },
+      'main_species': {'image_url': 'https://images.example/rose.jpg'},
     });
 
     expect(plant.imageUrl, 'https://images.example/rose.jpg');

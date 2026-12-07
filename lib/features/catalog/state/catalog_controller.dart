@@ -5,7 +5,8 @@ import 'package:tanampedia/features/catalog/data/models/plant.dart';
 enum CatalogStatus { initial, loading, success, loadingMore, error }
 
 class CatalogController extends ChangeNotifier {
-  CatalogController({CatalogRepository? repository}) : _repository = repository ?? CatalogRepository();
+  CatalogController({CatalogRepository? repository})
+    : _repository = repository ?? CatalogRepository();
 
   final CatalogRepository _repository;
   final List<Plant> plants = [];
@@ -32,7 +33,11 @@ class CatalogController extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final response = await _repository.getPlants(query: query, sort: sort, page: page);
+      final response = await _repository.getPlants(
+        query: query,
+        sort: sort,
+        page: page,
+      );
       plants.addAll(response.plants);
       page = response.page;
       total = response.total;
