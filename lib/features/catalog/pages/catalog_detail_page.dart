@@ -1,8 +1,6 @@
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tanampedia/core/network/api_exception.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
-import 'package:tanampedia/features/arboretum/data/arboretum_models.dart';
 import 'package:tanampedia/features/catalog/data/catalog_repository.dart';
 import 'package:tanampedia/features/catalog/data/models/plant.dart';
 import 'package:tanampedia/features/catalog/widgets/care_card.dart';
@@ -117,14 +115,6 @@ class _PlantDetailContent extends StatelessWidget {
               style: const TextStyle(fontStyle: FontStyle.italic),
             ),
           if (plant.family != null) _infoLine('Famili', plant.family!),
-          if (ArboretumModels.forSlug(plant.slug) != null) ...[
-            const SizedBox(height: 16),
-            FilledButton.icon(
-              onPressed: () => context.go('/catalog/${plant.slug}/arboretum'),
-              icon: const Icon(Icons.view_in_ar_rounded),
-              label: const Text('Lihat dalam 3D & AR'),
-            ),
-          ],
           const SizedBox(height: 24),
           _sectionTitle(context, 'Taksonomi'),
           _taxonomyCard(),
