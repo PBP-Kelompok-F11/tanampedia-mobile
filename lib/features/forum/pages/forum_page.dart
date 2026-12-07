@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:tanampedia/core/network/api_client.dart';
 import 'package:tanampedia/core/network/api_exception.dart';
+import 'package:tanampedia/core/constants/api_constants.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/core/themes/font_theme.dart';
 import 'package:tanampedia/core/widgets/app_error_banner.dart';
@@ -46,7 +47,7 @@ class _ForumPageState extends State<ForumPage> {
 
     try {
       final data = await _apiClient.getJson(
-        '/forum/api/question/',
+        ApiConstants.forumQuestionsPath,
         queryParameters: _activeQuery.isNotEmpty ? {'title': _activeQuery} : null,
         token: token,
       );

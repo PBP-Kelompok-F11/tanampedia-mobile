@@ -16,8 +16,25 @@ abstract final class ApiConstants {
   static const String authLogoutPath = '/api/auth/logout/';
   static const String authProfilePath = '/api/auth/profile/';
   static const String authProfilesPath = '/api/auth/profiles/';
+  static const String forumQuestionsPath = '/api/forum/question/';
 
   static String authProfileDetailPath(int id) {
     return '$authProfilesPath$id/';
+  }
+
+  static String forumQuestionDetailPath(int id) {
+    return '$forumQuestionsPath$id/';
+  }
+
+  static String forumQuestionAnswersPath(int questionId) {
+    return '${forumQuestionDetailPath(questionId)}answer/';
+  }
+
+  static String forumAnswerDeletePath(int answerId) {
+    return '/api/forum/answer/$answerId/delete/';
+  }
+
+  static String forumAnswerUpvotePath(int answerId) {
+    return '/api/forum/answer/$answerId/upvote/';
   }
 }
