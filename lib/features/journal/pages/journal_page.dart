@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
+import 'package:tanampedia/features/auth/state/auth_controller.dart';
 import 'package:tanampedia/features/journal/pages/journal_form_page.dart';
 import 'package:tanampedia/features/journal/state/journal_controller.dart';
 import 'package:tanampedia/features/journal/widgets/journal_feed_tab.dart';
@@ -22,7 +24,11 @@ class _JournalPageState extends State<JournalPage>
   @override
   void initState() {
     super.initState();
-    _controller = widget.controller ?? JournalController();
+    _controller =
+        widget.controller ??
+        JournalController(
+          tokenProvider: () => context.read<AuthController>().token,
+        );
     _tabs = TabController(length: 2, vsync: this)..addListener(_selectTab);
     _controller.ensureFeed(false);
   }
