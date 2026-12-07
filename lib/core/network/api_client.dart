@@ -110,7 +110,14 @@ class ApiClient {
         throw _mapErrorResponse(response);
       }
 
-      return jsonDecode(response.body);
+      final decoded = jsonDecode(response.body);
+      if (decoded is! Map<String, dynamic>) {
+        throw const ApiException(
+          message: 'Format data dari server tidak valid.',
+        );
+      }
+
+      return decoded;
     } on ApiException {
       rethrow;
     } on FormatException {
