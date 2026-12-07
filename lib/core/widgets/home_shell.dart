@@ -17,22 +17,28 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _currentIndex = 0;
 
-  static const List<Widget> _pages = [
-    ForumPage(),
-    JournalPage(),
-    CatalogPage(),
-    QuizPage(),
-  ];
+  bool _journalOpened = false;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const MainAppBar(),
       endDrawer: const MainDrawer(),
-      body: IndexedStack(index: _currentIndex, children: _pages),
+      body: IndexedStack(
+        index: _currentIndex,
+        children: [
+          const ForumPage(),
+          _journalOpened ? const JournalPage() : const SizedBox.shrink(),
+          const CatalogPage(),
+          const QuizPage(),
+        ],
+      ),
       bottomNavigationBar: MainNavBar(
         currentIndex: _currentIndex,
-        onTap: (index) => setState(() => _currentIndex = index),
+        onTap: (index) => setState(() {
+          _currentIndex = index;
+          if (index == 1) _journalOpened = true;
+        }),
       ),
     );
   }
