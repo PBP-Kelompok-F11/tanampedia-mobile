@@ -97,12 +97,18 @@ class _ModelStage extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.touch_app_rounded, size: 18, color: BaseColors.textSecondary),
+              const Icon(
+                Icons.touch_app_rounded,
+                size: 18,
+                color: BaseColors.textSecondary,
+              ),
               const SizedBox(width: 6),
               Flexible(
                 child: Text(
-                  'Geser untuk memutar, cubit untuk memperbesar.',
-                  style: FontTheme.bodySmall.copyWith(color: BaseColors.textSecondary),
+                  'Geser untuk berotasi, pinch untuk zoom.',
+                  style: FontTheme.bodySmall.copyWith(
+                    color: BaseColors.textSecondary,
+                  ),
                 ),
               ),
             ],
@@ -124,7 +130,11 @@ class _ModelUnavailable extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.view_in_ar_rounded, size: 52, color: BaseColors.primary400),
+            Icon(
+              Icons.view_in_ar_rounded,
+              size: 52,
+              color: BaseColors.primary400,
+            ),
             SizedBox(height: 12),
             Text(
               'Model 3D untuk tanaman ini belum tersedia.',

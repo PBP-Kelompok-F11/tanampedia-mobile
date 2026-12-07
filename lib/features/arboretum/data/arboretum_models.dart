@@ -22,7 +22,8 @@ abstract final class ArboretumModels {
   // public HTTPS URL. Overridable to test before the models are deployed.
   static const String _remoteBaseUrl = String.fromEnvironment(
     'MODELS_BASE_URL',
-    defaultValue: 'https://pbp-kelompok-f11.github.io/tanampedia-mobile/models/',
+    defaultValue:
+        'https://pbp-kelompok-f11.github.io/tanampedia-mobile/models/',
   );
 
   static const List<ArboretumModel> all = [
@@ -44,6 +45,8 @@ abstract final class ArboretumModels {
   static String urlFor(ArboretumModel model) {
     // On web the model is served from the same origin, which also respects
     // the --base-href the app is deployed under.
-    return kIsWeb ? 'models/${model.fileName}' : '$_remoteBaseUrl${model.fileName}';
+    return kIsWeb
+        ? 'models/${model.fileName}'
+        : '$_remoteBaseUrl${model.fileName}';
   }
 }
