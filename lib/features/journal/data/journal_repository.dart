@@ -14,21 +14,21 @@ export 'journal_errors.dart';
 export 'models/plant_journal.dart';
 
 class JournalRepository {
-  JournalRepository({ApiClient? client})
-    : _session = JournalSession(client ?? ApiClient()),
+  JournalRepository({ApiClient? client, String? Function()? tokenProvider})
+    : _tokenSession = JournalTokenSession(
+        client ?? ApiClient(),
+        tokenProvider: tokenProvider ?? () => null,
+      ),
       _ownsClient = client == null;
 
   static const _root = '/api/v1/journals/';
-  final JournalSession _session;
+  final JournalTokenSession _tokenSession;
   final bool _ownsClient;
 
   String _journal(String id) => '$_root${Uri.encodeComponent(id)}/';
   String _entries(String id) => '${_journal(id)}entries/';
   String _entry(String id, String entryId) =>
       '${_entries(id)}${Uri.encodeComponent(entryId)}/';
-
-  Future<void> signIn(String username, String password) =>
-      _session.signIn(username, password, '${_root}me/');
 
   Future<List<PlantJournal>> list({
     required bool mine,
@@ -122,7 +122,7 @@ class JournalRepository {
     Map<String, dynamic>? body,
     required T Function(dynamic) read,
   }) async {
-    final uri = _session.client.endpoint(path, queryParameters: query);
+    final uri = _tokenSession.client.endpoint(path, queryParameters: query);
     final request = http.Request(method, uri)
       ..followRedirects = false
       ..headers['Accept'] = 'application/json';
@@ -130,7 +130,7 @@ class JournalRepository {
       request.headers['Content-Type'] = 'application/json; charset=utf-8';
       request.body = jsonEncode(body);
     }
-    final response = await _session.send(request);
+    final response = await _tokenSession.send(request);
     if (response.statusCode < 200 || response.statusCode >= 300) {
       throw _error(response);
     }
@@ -169,18 +169,8 @@ class JournalRepository {
       }
       if (fields.isNotEmpty) return JournalValidationException(fields: fields);
     }
-    final detail = errors['detail'];
-    if (status == 401 ||
-        (status == 403 &&
-            detail == 'Authentication credentials were not provided.')) {
+    if (status == 401) {
       return const JournalAuthException();
-    }
-    if (status == 403 &&
-        detail is String &&
-        detail.startsWith('CSRF Failed:')) {
-      return const JournalAuthException(
-        message: 'Sesi tidak valid. Masuk kembali untuk menyimpan perubahan.',
-      );
     }
     final message = switch (status) {
       400 => 'Permintaan jurnal tidak valid. Periksa kembali isian Anda.',
@@ -193,6 +183,6 @@ class JournalRepository {
   }
 
   void close() {
-    if (_ownsClient) _session.client.close();
+    if (_ownsClient) _tokenSession.client.close();
   }
 }

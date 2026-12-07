@@ -58,8 +58,11 @@ class JournalDetailState extends _JournalLoadState {
 }
 
 class JournalController extends ChangeNotifier {
-  JournalController({JournalRepository? repository})
-    : repository = repository ?? JournalRepository();
+  JournalController({
+    JournalRepository? repository,
+    String? Function()? tokenProvider,
+  }) : repository =
+           repository ?? JournalRepository(tokenProvider: tokenProvider);
 
   final JournalRepository repository;
   final _feeds = {false: JournalFeedState(), true: JournalFeedState()};
@@ -80,17 +83,7 @@ class JournalController extends ChangeNotifier {
     if (!_disposed) notifyListeners();
   }
 
-  Future<void> signIn(String username, String password) async {
-    await repository.signIn(username, password);
-    if (_disposed) return;
-    _resetSession();
-    await Future.wait([
-      _refreshVisited(),
-      for (final id in _details.keys.toList()) loadDetail(id),
-    ]);
-  }
-
-  // Private results and in-flight responses belong to a single Django session.
+  // Private results and in-flight requests belong to one app auth token.
   void _resetSession([String? authMessage]) {
     _session++;
     for (final state in [..._feeds.values, ..._details.values]) {
