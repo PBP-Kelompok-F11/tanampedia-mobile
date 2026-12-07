@@ -1,97 +1,48 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/core/themes/font_theme.dart';
+import 'package:tanampedia/features/auth/state/auth_controller.dart';
+import 'package:tanampedia/features/quiz/data/models/quiz_option.dart';
+import 'package:tanampedia/features/quiz/state/quiz_controller.dart';
 import 'package:tanampedia/features/quiz/widgets/quiz_header.dart';
 import 'package:tanampedia/features/quiz/widgets/quiz_option_tile.dart';
 import 'package:tanampedia/features/quiz/widgets/quiz_result_card.dart';
+import 'package:tanampedia/features/quiz/widgets/quiz_state_view.dart';
 
 class QuizPage extends StatefulWidget {
-  const QuizPage({super.key});
+  const QuizPage({super.key, this.controller});
+
+  final QuizController? controller;
 
   @override
   State<QuizPage> createState() => _QuizPageState();
 }
 
 class _QuizPageState extends State<QuizPage> {
-  static const int _rewardPoints = 10;
+  late final QuizController _controller;
 
-  static const List<_SampleQuestion> _sampleQuestions = [
-    _SampleQuestion(
-      prompt:
-          'Waktu yang paling disarankan untuk menyiram tanaman di iklim tropis agar penguapan minimal adalah...',
-      options: [
-        'Tengah hari saat matahari terik',
-        'Pagi hari sebelum matahari terik',
-        'Tepat tengah malam',
-        'Setiap satu jam sekali',
-      ],
-      correctIndex: 1,
-      explanation:
-          'Menyiram di pagi hari memberi waktu air meresap ke akar sebelum menguap oleh panas siang serta mengurangi risiko jamur di malam hari.',
-    ),
-    _SampleQuestion(
-      prompt:
-          'Campuran sekam bakar pada media tanam pot terutama berfungsi untuk...',
-      options: [
-        'Membuat media lebih padat dan kedap air',
-        'Menggantikan seluruh kebutuhan cahaya matahari',
-        'Meningkatkan porositas dan aerasi akar',
-        'Menghilangkan kebutuhan penyiraman selamanya',
-      ],
-      correctIndex: 2,
-      explanation:
-          'Sekam bakar membantu menjaga rongga udara di media tanam sehingga drainase lancar dan akar tidak mudah busuk.',
-    ),
-  ];
-
-  int _questionIndex = 0;
-  int? _selectedIndex;
-  bool _submitted = false;
-
-  _SampleQuestion get _currentQuestion => _sampleQuestions[_questionIndex];
-
-  bool get _isCorrect =>
-      _submitted && _selectedIndex == _currentQuestion.correctIndex;
-
-  Future<void> _resetDemo() async {
-    setState(() {
-      _questionIndex = (_questionIndex + 1) % _sampleQuestions.length;
-      _selectedIndex = null;
-      _submitted = false;
-    });
+  @override
+  void initState() {
+    super.initState();
+    _controller = widget.controller ??
+        QuizController(
+          tokenProvider: () => context.read<AuthController>().token,
+          onRewardReceived: () => context.read<AuthController>().bootstrap(),
+        );
+    _controller.addListener(_refresh);
+    _controller.loadTodayQuiz();
   }
 
-  void _selectOption(int index) {
-    if (_submitted) return;
-    setState(() => _selectedIndex = index);
+  @override
+  void dispose() {
+    _controller.removeListener(_refresh);
+    if (widget.controller == null) _controller.dispose();
+    super.dispose();
   }
 
-  void _submitAnswer() {
-    if (_selectedIndex == null || _submitted) return;
-    setState(() => _submitted = true);
-  }
-
-  void _retry() {
-    setState(() {
-      _questionIndex = (_questionIndex + 1) % _sampleQuestions.length;
-      _selectedIndex = null;
-      _submitted = false;
-    });
-  }
-
-  QuizOptionVisualState _optionState(int index) {
-    if (!_submitted) {
-      return _selectedIndex == index
-          ? QuizOptionVisualState.selected
-          : QuizOptionVisualState.normal;
-    }
-    if (index == _currentQuestion.correctIndex) {
-      return QuizOptionVisualState.correct;
-    }
-    if (index == _selectedIndex) {
-      return QuizOptionVisualState.wrong;
-    }
-    return QuizOptionVisualState.normal;
+  void _refresh() {
+    if (mounted) setState(() {});
   }
 
   @override
@@ -99,7 +50,7 @@ class _QuizPageState extends State<QuizPage> {
     return Scaffold(
       backgroundColor: BaseColors.surface,
       body: RefreshIndicator(
-        onRefresh: _resetDemo,
+        onRefresh: _controller.loadTodayQuiz,
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
@@ -108,7 +59,7 @@ class _QuizPageState extends State<QuizPage> {
             children: [
               const QuizHeader(),
               const SizedBox(height: 20),
-              _buildQuizCard(),
+              _buildContent(),
             ],
           ),
         ),
@@ -116,8 +67,35 @@ class _QuizPageState extends State<QuizPage> {
     );
   }
 
+  Widget _buildContent() {
+    switch (_controller.state) {
+      case QuizState.initial:
+      case QuizState.loading:
+        return const SizedBox(height: 420, child: QuizStateView.loading());
+      case QuizState.error:
+        return Padding(
+          padding: const EdgeInsets.only(top: 80),
+          child: QuizStateView.error(
+            message: _controller.errorMessage,
+            onRetry: _controller.loadTodayQuiz,
+          ),
+        );
+      case QuizState.empty:
+        return const SizedBox(height: 420, child: QuizStateView.empty());
+      case QuizState.ready:
+      case QuizState.submitting:
+      case QuizState.result:
+        return _buildQuizCard();
+    }
+  }
+
   Widget _buildQuizCard() {
-    const labels = ['A', 'B', 'C', 'D'];
+    final question = _controller.question;
+    final result = _controller.result;
+    final options = question?.options ?? result?.options ?? const <QuizOption>[];
+    final prompt = question?.prompt ?? result?.prompt ?? '';
+    final submitted = _controller.state == QuizState.result;
+    final submitting = _controller.state == QuizState.submitting;
 
     return Container(
       padding: const EdgeInsets.all(18),
@@ -134,7 +112,7 @@ class _QuizPageState extends State<QuizPage> {
           const Divider(height: 1, color: BaseColors.border),
           const SizedBox(height: 16),
           Text(
-            _currentQuestion.prompt,
+            prompt,
             style: FontTheme.headlineMedium.copyWith(
               color: BaseColors.primary900,
               height: 1.35,
@@ -143,58 +121,65 @@ class _QuizPageState extends State<QuizPage> {
           const SizedBox(height: 6),
           Text(
             'Pilih satu jawaban yang menurutmu paling tepat.',
-            style: FontTheme.bodySmall.copyWith(
-              color: BaseColors.textSecondary,
-            ),
+            style: FontTheme.bodySmall.copyWith(color: BaseColors.textSecondary),
           ),
           const SizedBox(height: 16),
-          for (var i = 0; i < _currentQuestion.options.length; i++) ...[
-            if (i > 0) const SizedBox(height: 10),
+          for (final option in options) ...[
+            if (option != options.first) const SizedBox(height: 10),
             QuizOptionTile(
-              label: labels[i],
-              text: _currentQuestion.options[i],
-              state: _optionState(i),
-              onTap: _submitted ? null : () => _selectOption(i),
+              label: option.label,
+              text: option.text,
+              state: _optionState(option, result),
+              onTap: submitted || submitting
+                  ? null
+                  : () => _controller.selectOption(option.id),
             ),
           ],
           const SizedBox(height: 18),
-          if (_submitted)
+          if (submitted && result != null)
             QuizResultCard(
-              isCorrect: _isCorrect,
-              pointsAwarded: _isCorrect ? _rewardPoints : 0,
-              explanation: _currentQuestion.explanation,
-              nextResetLabel: '08 Des 2026',
-              onRetry: _retry,
+              isCorrect: result.isCorrect,
+              pointsAwarded: result.pointsAwarded,
+              explanation: result.explanation,
+              nextResetLabel: _formatDate(_controller.nextReset),
+              onRetry: _controller.retryQuiz,
             )
-          else ...[
+          else
             FilledButton(
               style: FilledButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 15),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                ),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
               ),
-              onPressed: _selectedIndex == null ? null : _submitAnswer,
-              child: const Text('Kirim Jawaban'),
+              onPressed: submitting || _controller.selectedOption == null
+                  ? null
+                  : _controller.submitAnswer,
+              child: submitting
+                  ? const SizedBox(
+                      height: 20,
+                      width: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Text('Kirim Jawaban'),
             ),
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: BaseColors.primary50,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(
-                'Jawaban benar akan menambahkan $_rewardPoints PediaPoints; jawaban salah tidak menambahkan PediaPoints. Jika menjawab benar, terdapat jeda waktu hingga hari berikutnya.',
-                style: FontTheme.bodySmall.copyWith(
-                  color: BaseColors.primary700,
-                ),
-              ),
-            ),
-          ],
         ],
       ),
     );
+  }
+
+  QuizOptionVisualState _optionState(QuizOption option, dynamic result) {
+    if (result != null) {
+      if (option.isCorrect == true) return QuizOptionVisualState.correct;
+      if (option.id == result.selectedOption) return QuizOptionVisualState.wrong;
+      return QuizOptionVisualState.normal;
+    }
+    if (_controller.state == QuizState.submitting) {
+      return option.id == _controller.selectedOption
+          ? QuizOptionVisualState.selected
+          : QuizOptionVisualState.disabled;
+    }
+    return option.id == _controller.selectedOption
+        ? QuizOptionVisualState.selected
+        : QuizOptionVisualState.normal;
   }
 
   Widget _buildCardHeader() {
@@ -208,46 +193,19 @@ class _QuizPageState extends State<QuizPage> {
             fontWeight: FontWeight.w700,
           ),
         ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          decoration: BoxDecoration(
-            color: BaseColors.primary50,
-            borderRadius: BorderRadius.circular(999),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(
-                Icons.eco_rounded,
-                size: 16,
-                color: BaseColors.primary700,
-              ),
-              const SizedBox(width: 6),
-              Text(
-                '+$_rewardPoints PediaPoints',
-                style: FontTheme.bodySmall.copyWith(
-                  color: BaseColors.primary700,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
+        Text(
+          '+${_controller.result?.pointsAwarded ?? 10} PediaPoints',
+          style: FontTheme.bodySmall.copyWith(
+            color: BaseColors.primary700,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ],
     );
   }
-}
 
-class _SampleQuestion {
-  const _SampleQuestion({
-    required this.prompt,
-    required this.options,
-    required this.correctIndex,
-    required this.explanation,
-  });
-
-  final String prompt;
-  final List<String> options;
-  final int correctIndex;
-  final String explanation;
+  String _formatDate(DateTime? date) {
+    if (date == null) return '-';
+    return '${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}';
+  }
 }
