@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:tanampedia/core/themes/app_theme.dart';
+import 'package:tanampedia/core/widgets/web_phone_frame.dart';
 import 'package:tanampedia/features/auth/state/auth_controller.dart';
 import 'package:tanampedia/services/router_service.dart';
 
@@ -36,8 +37,10 @@ class _AppState extends State<App> {
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
-        // ignore: deprecated_member_use
-        builder: (context, child) => MaterialUiCompatibilityBridge(child: child!),
+        builder: (context, child) => WebPhoneFrame(
+          // ignore: deprecated_member_use
+          child: MaterialUiCompatibilityBridge(child: child!),
+        ),
         routerConfig: _router,
       ),
     );
