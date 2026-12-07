@@ -3,6 +3,7 @@ import 'package:model_viewer_plus/model_viewer_plus.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/core/themes/font_theme.dart';
 import 'package:tanampedia/features/arboretum/data/arboretum_models.dart';
+import 'package:tanampedia/features/arboretum/widgets/arboretum_header.dart';
 
 class ArboretumPage extends StatelessWidget {
   const ArboretumPage({required this.slug, super.key});
@@ -19,7 +20,11 @@ class ArboretumPage extends StatelessWidget {
         bottom: false,
         child: Column(
           children: [
-            _buildHeader(context),
+            ArboretumHeader(
+              subtitle: model == null
+                  ? 'Lihat tanaman dalam 3D, lalu tempatkan di ruanganmu lewat AR.'
+                  : '${model.name} (${model.scientificName})',
+            ),
             Expanded(
               child: model == null
                   ? const _ModelUnavailable()
@@ -27,46 +32,6 @@ class ArboretumPage extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildHeader(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [BaseColors.primary600, BaseColors.primary800],
-        ),
-        borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              IconButton(
-                onPressed: () => Navigator.of(context).maybePop(),
-                icon: const Icon(Icons.arrow_back_rounded, color: BaseColors.white100),
-              ),
-              const SizedBox(width: 4),
-              Text(
-                'ARboretum',
-                style: FontTheme.headlineMedium.copyWith(color: BaseColors.white100),
-              ),
-            ],
-          ),
-          Padding(
-            padding: const EdgeInsets.only(left: 16),
-            child: Text(
-              'Lihat tanaman dalam 3D, lalu tempatkan di ruanganmu lewat AR.',
-              style: FontTheme.bodyMedium.copyWith(color: BaseColors.white80),
-            ),
-          ),
-        ],
       ),
     );
   }

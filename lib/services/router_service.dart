@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart' show GlobalKey, NavigatorState;
 import 'package:tanampedia/core/widgets/home_shell.dart';
 import 'package:tanampedia/core/widgets/splash_page.dart';
 import 'package:tanampedia/features/auth/pages/auth_page.dart';
+import 'package:tanampedia/features/arboretum/pages/arboretum_list_page.dart';
 import 'package:tanampedia/features/arboretum/pages/arboretum_page.dart';
 import 'package:tanampedia/features/auth/state/auth_controller.dart';
 import 'package:tanampedia/features/catalog/pages/catalog_detail_page.dart';
@@ -47,6 +48,17 @@ class RouterService {
           builder: (context, state) => const LeaderboardPage(),
         ),
         GoRoute(
+          path: '/arboretum',
+          builder: (context, state) => const ArboretumListPage(),
+        ),
+        // Sibling (not nested) so context.push doesn't also stack a second
+        // copy of the list page beneath the viewer.
+        GoRoute(
+          path: '/arboretum/:slug',
+          builder: (context, state) =>
+              ArboretumPage(slug: state.pathParameters['slug']!),
+        ),
+        GoRoute(
           path: '/profile',
           builder: (context, state) => const ProfilePage(),
           routes: [
@@ -84,14 +96,6 @@ class RouterService {
                       parentNavigatorKey: rootNavigatorKey,
                       builder: (context, state) =>
                           CatalogDetailPage(slug: state.pathParameters['slug']!),
-                      routes: [
-                        GoRoute(
-                          path: 'arboretum',
-                          parentNavigatorKey: rootNavigatorKey,
-                          builder: (context, state) =>
-                              ArboretumPage(slug: state.pathParameters['slug']!),
-                        ),
-                      ],
                     ),
                   ],
                 ),

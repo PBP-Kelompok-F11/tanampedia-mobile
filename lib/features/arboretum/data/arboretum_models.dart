@@ -1,10 +1,17 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 
 class ArboretumModel {
-  const ArboretumModel({required this.slug, required this.fileName});
+  const ArboretumModel({
+    required this.slug,
+    required this.name,
+    required this.scientificName,
+    required this.fileName,
+  });
 
-  /// Katalog plant slug this model belongs to.
+  /// Katalog plant slug, also used in the ARboretum route.
   final String slug;
+  final String name;
+  final String scientificName;
 
   /// File name under `web/models/` (GLB, 1 unit = 1 metre).
   final String fileName;
@@ -21,6 +28,8 @@ abstract final class ArboretumModels {
   static const List<ArboretumModel> all = [
     ArboretumModel(
       slug: 'monstera-deliciosa',
+      name: 'Swiss cheese plant',
+      scientificName: 'Monstera deliciosa',
       fileName: 'swiss-cheese-plant.glb',
     ),
   ];
