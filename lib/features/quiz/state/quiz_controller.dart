@@ -10,11 +10,10 @@ enum QuizState { initial, loading, ready, submitting, result, empty, error }
 class QuizController extends ChangeNotifier {
   QuizController({
     QuizRepository? repository,
-    required String? Function() tokenProvider,
-    Future<void> Function()? onRewardReceived,
+    required this._tokenProvider,
+    this._onRewardReceived,
   })  : _repository = repository ?? QuizRepository(),
-        _tokenProvider = tokenProvider,
-        _onRewardReceived = onRewardReceived;
+        super();
 
   final QuizRepository _repository;
   final String? Function() _tokenProvider;
