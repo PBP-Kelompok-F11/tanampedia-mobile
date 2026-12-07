@@ -6,19 +6,8 @@ part of 'model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-Author _$AuthorFromJson(Map<String, dynamic> json) => Author(
-  username: json['username'] as String,
-  name: json['name'] as String,
-  id: (json['id'] as num?)?.toInt(),
-);
-
-Map<String, dynamic> _$AuthorToJson(Author instance) => <String, dynamic>{
-  'username': instance.username,
-  'name': instance.name,
-};
-
 Question _$QuestionFromJson(Map<String, dynamic> json) => Question(
-  author: Author.fromJson(json['author'] as Map<String, dynamic>),
+  author: Profile.fromJson(json['author'] as Map<String, dynamic>),
   title: json['title'] as String,
   content: json['content'] as String,
   isAuthor: json['is_author'] as bool,
@@ -36,7 +25,7 @@ Map<String, dynamic> _$QuestionToJson(Question instance) => <String, dynamic>{
 
 Answer _$AnswerFromJson(Map<String, dynamic> json) => Answer(
   question: Question.fromJson(json['question'] as Map<String, dynamic>),
-  author: Author.fromJson(json['author'] as Map<String, dynamic>),
+  author: Profile.fromJson(json['author'] as Map<String, dynamic>),
   content: json['content'] as String,
   createdAt: DateTime.parse(json['created_at'] as String),
   isAuthor: json['is_author'] as bool,

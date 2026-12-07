@@ -1,20 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:tanampedia/features/auth/data/models/profile.dart';
 
 part 'model.g.dart';
-
-@JsonSerializable(fieldRename: FieldRename.snake)
-class Author {
-  const Author({required this.username, required this.name, this.id});
-
-  factory Author.fromJson(Map<String, dynamic> json) => _$AuthorFromJson(json);
-
-  @JsonKey(includeToJson: false)
-  final int? id;
-  final String username;
-  final String name;
-
-  Map<String, dynamic> toJson() => _$AuthorToJson(this);
-}
 
 @JsonSerializable(fieldRename: FieldRename.snake)
 class Question {
@@ -34,7 +21,7 @@ class Question {
   final int? id;
   final String title;
   final String content;
-  final Author author;
+  final Profile author;
   final bool isAuthor;
   final DateTime createdAt;
 
@@ -60,7 +47,7 @@ class Answer {
   @JsonKey(includeToJson: false)
   final int? id;
   final String content;
-  final Author author;
+  final Profile author;
   final bool isAuthor;
   final DateTime createdAt;
   final bool isUpvoted;
