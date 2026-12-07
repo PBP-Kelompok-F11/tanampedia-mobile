@@ -9,6 +9,7 @@ import 'package:tanampedia/core/widgets/app_error_banner.dart';
 import 'package:tanampedia/features/auth/state/auth_controller.dart';
 import 'package:tanampedia/features/forum/data/model.dart';
 import 'package:tanampedia/features/forum/widgets/question_card.dart';
+import 'package:tanampedia/features/forum/pages/question_forum.dart';
 
 class ForumPage extends StatefulWidget {
   const ForumPage({super.key});
@@ -120,7 +121,7 @@ class _ForumPageState extends State<ForumPage> {
                 ),
                 const SizedBox(width: 12),
                 FilledButton.icon(
-                  onPressed: () {
+                  onPressed: () async {
                     if (!isLoggedIn) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
@@ -129,7 +130,14 @@ class _ForumPageState extends State<ForumPage> {
                       );
                       return;
                     }
-                    // TODO: Navigate to QuestionFormPage()
+                    final created = await Navigator.of(context).push<Question>(
+                      MaterialPageRoute(
+                        builder: (_) => const QuestionFormPage(),
+                      ),
+                    );
+                    if (created != null && mounted) {
+                      _loadQuestions();
+                    }
                   },
                   style: FilledButton.styleFrom(
                     backgroundColor: BaseColors.primary700,
