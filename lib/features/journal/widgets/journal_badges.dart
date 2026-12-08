@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 
 String journalDate(DateTime? value) {
@@ -51,6 +51,43 @@ class JournalStatusBadge extends StatelessWidget {
           journalStatusLabel(status),
           style: Theme.of(context).textTheme.labelMedium
               ?.copyWith(color: foreground, fontWeight: FontWeight.w600),
+        ),
+      ),
+    );
+  }
+}
+
+class JournalVisibilityBadge extends StatelessWidget {
+  const JournalVisibilityBadge({super.key, required this.isPublic});
+
+  final bool isPublic;
+
+  @override
+  Widget build(BuildContext context) {
+    final foreground = isPublic ? BaseColors.primary700 : BaseColors.grey700;
+    final background = isPublic ? BaseColors.primary50 : BaseColors.grey100;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              isPublic ? Icons.public_rounded : Icons.lock_outline_rounded,
+              size: 14,
+              color: foreground,
+            ),
+            const SizedBox(width: 5),
+            Text(
+              isPublic ? 'Publik' : 'Pribadi',
+              style: Theme.of(context).textTheme.labelMedium
+                  ?.copyWith(color: foreground, fontWeight: FontWeight.w600),
+            ),
+          ],
         ),
       ),
     );

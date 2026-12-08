@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/core/widgets/catalog_states.dart';
 import 'package:tanampedia/features/journal/data/journal_repository.dart';
@@ -91,16 +91,13 @@ class _JournalFeedTabState extends State<JournalFeedTab>
   }
 
   void _showError(ApiException error) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(error.message),
-      ),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(error.message)));
   }
 
   void _open(PlantJournal journal) {
     FocusManager.instance.primaryFocus?.unfocus();
-    Navigator.of(context).push(
+    Navigator.of(context, rootNavigator: true).push(
       MaterialPageRoute<void>(
         builder: (_) =>
             JournalDetailPage(controller: _controller, journalId: journal.id),
@@ -138,7 +135,7 @@ class _JournalFeedTabState extends State<JournalFeedTab>
               message: 'Hanya pemilik yang dapat mengedit jurnal ini.',
             );
           }
-          await Navigator.of(context).push<bool>(
+          await Navigator.of(context, rootNavigator: true).push<bool>(
             MaterialPageRoute(
               builder: (_) =>
                   JournalFormPage(controller: _controller, journal: details),
