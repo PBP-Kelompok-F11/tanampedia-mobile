@@ -92,7 +92,7 @@ class _QuizPageState extends State<QuizPage> {
   Widget _buildQuizCard() {
     final question = _controller.question;
     final result = _controller.result;
-    final options = question?.options ?? result?.options ?? const <QuizOption>[];
+    final options = result?.options ?? question?.options ?? const <QuizOption>[];
     final prompt = question?.prompt ?? result?.prompt ?? '';
     final submitted = _controller.state == QuizState.result;
     final submitting = _controller.state == QuizState.submitting;
