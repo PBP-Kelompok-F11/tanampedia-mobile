@@ -108,6 +108,7 @@ class _JournalDetailPageState extends State<JournalDetailPage> {
         return PopScope(
           canPop: !_deleting,
           child: Scaffold(
+            backgroundColor: BaseColors.primary50,
             appBar: AppBar(
               title: const Text('Detail jurnal'),
               automaticallyImplyLeading: !_deleting,
@@ -200,6 +201,7 @@ class _JournalDetailPageState extends State<JournalDetailPage> {
                       CatalogErrorState(message: error, onRetry: _reload),
                     _JournalOverview(
                       journal: journal,
+                      entryCount: journal.entryCount ?? entries.length,
                       onLike:
                           widget.controller.likeBusy(journal.id) || _deleting
                           ? null
@@ -240,16 +242,21 @@ class _JournalDetailPageState extends State<JournalDetailPage> {
 }
 
 class _JournalOverview extends StatelessWidget {
-  const _JournalOverview({required this.journal, required this.onLike});
+  const _JournalOverview({
+    required this.journal,
+    required this.entryCount,
+    required this.onLike,
+  });
 
   final PlantJournal journal;
+  final int entryCount;
   final VoidCallback? onLike;
 
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(18),
@@ -266,10 +273,9 @@ class _JournalOverview extends StatelessWidget {
                   top: 12,
                   right: 12,
                   child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       JournalVisibilityBadge(isPublic: journal.isPublic),
-                      const SizedBox(height: 8),
+                      const SizedBox(width: 8),
                       JournalStatusBadge(status: journal.status),
                     ],
                   ),
@@ -283,12 +289,16 @@ class _JournalOverview extends StatelessWidget {
           journal.plantName,
           style: text.headlineLarge?.copyWith(color: BaseColors.primary900),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 4),
+        if (journal.description.isNotEmpty) ...[
+          Text(journal.description, style: text.bodyLarge),
+          const SizedBox(height: 12),
+        ],
         Row(
           children: [
             const Icon(
               Icons.person_outline,
-              size: 20,
+              size: 25,
               color: BaseColors.primary700,
             ),
             const SizedBox(width: 6),
@@ -305,57 +315,147 @@ class _JournalOverview extends StatelessWidget {
             ),
           ],
         ),
-        if (journal.description.isNotEmpty) ...[
-          Text(journal.description, style: text.bodyLarge),
-          const SizedBox(height: 12),
-        ],
-        const Divider(height: 1),
         const SizedBox(height: 12),
-        _MetaLine(
-          icon: Icons.calendar_today_outlined,
-          label: 'Tanggal mulai',
-          value: journalDate(journal.startDate),
+        const Divider(height: 1),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: _SummaryField(
+                  label: 'Tanggal mulai',
+                  value: journalDate(journal.startDate),
+                ),
+              ),
+              Expanded(
+                child: _SummaryField(
+                  label: 'Jumlah entri',
+                  value: '$entryCount entri',
+                ),
+              ),
+            ],
+          ),
         ),
-        if (journal.growingMedium.isNotEmpty)
-          _MetaLine(
-            icon: Icons.grass_outlined,
-            label: 'Media tanam',
-            value: journal.growingMedium,
+        const Divider(height: 1),
+        const SizedBox(height: 16),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: BaseColors.raised,
+            borderRadius: BorderRadius.circular(18),
+            border: BoxBorder.all(color: BaseColors.border)
           ),
-        if (journal.location.isNotEmpty)
-          _MetaLine(
-            icon: Icons.place_outlined,
-            label: 'Lokasi',
-            value: journal.location,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Detail tanaman',
+                style: text.titleLarge?.copyWith(
+                  color: BaseColors.primary900,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: _PlantDetailField(
+                      label: 'Tanaman',
+                      value: journal.plantName,
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: _PlantDetailField(
+                      label: 'Media tanam',
+                      value: journal.growingMedium,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: _PlantDetailField(
+                      label: 'Lokasi',
+                      value: journal.location,
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: _PlantDetailField(
+                      label: 'Status',
+                      value: journalStatusLabel(journal.status),
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
+        ),
       ],
     );
   }
 }
 
-class _MetaLine extends StatelessWidget {
-  const _MetaLine({
-    required this.icon,
-    required this.label,
-    required this.value,
-  });
+class _SummaryField extends StatelessWidget {
+  const _SummaryField({required this.label, required this.value});
 
-  final IconData icon;
   final String label;
   final String value;
 
   @override
   Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      padding: const EdgeInsets.only(right: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Icon(icon, size: 18, color: BaseColors.primary700),
-          const SizedBox(width: 8),
-          Expanded(child: Text('$label · $value')),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: text.bodyMedium?.copyWith(color: BaseColors.grey700),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            value,
+            textAlign: TextAlign.center,
+            style: text.titleMedium?.copyWith(color: BaseColors.primary900),
+          ),
         ],
       ),
+    );
+  }
+}
+
+class _PlantDetailField extends StatelessWidget {
+  const _PlantDetailField({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: text.bodyMedium?.copyWith(color: BaseColors.grey700),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          value.isEmpty ? 'Belum diisi' : value,
+          style: text.titleMedium?.copyWith(color: BaseColors.primary900),
+        ),
+      ],
     );
   }
 }
