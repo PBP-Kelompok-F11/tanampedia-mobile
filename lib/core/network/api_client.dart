@@ -143,6 +143,7 @@ class ApiClient {
     if (decoded is Map<String, dynamic>) {
       final message = decoded['message'];
       final detail = decoded['detail'];
+      final error = decoded['error'];
       if (message is String) {
         return ApiException(
           message: message,
@@ -152,6 +153,9 @@ class ApiClient {
       }
       if (detail is String) {
         return ApiException(message: detail, statusCode: response.statusCode);
+      }
+      if (error is String) {
+        return ApiException(message: error, statusCode: response.statusCode);
       }
 
       // Some endpoints (e.g. profile edit validation) return a bare

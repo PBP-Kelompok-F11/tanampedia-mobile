@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/core/themes/font_theme.dart';
 
-enum QuizOptionVisualState { normal, selected, correct, wrong }
+enum QuizOptionVisualState { normal, selected, correct, wrong, disabled }
 
 class QuizOptionTile extends StatelessWidget {
   const QuizOptionTile({
@@ -125,6 +125,14 @@ class QuizOptionTile extends StatelessWidget {
           badgeBackground: BaseColors.grey100,
           badgeForeground: BaseColors.grey700,
           textColor: BaseColors.grey800,
+        );
+      case QuizOptionVisualState.disabled:
+        return const _OptionStyle(
+          backgroundColor: BaseColors.grey50,
+          borderColor: BaseColors.border,
+          badgeBackground: BaseColors.grey100,
+          badgeForeground: BaseColors.grey500,
+          textColor: BaseColors.grey500,
         );
     }
   }
