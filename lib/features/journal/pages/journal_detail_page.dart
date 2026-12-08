@@ -255,9 +255,26 @@ class _JournalOverview extends StatelessWidget {
           borderRadius: BorderRadius.circular(18),
           child: AspectRatio(
             aspectRatio: 2,
-            child: JournalImage(
-              url: journal.thumbnail,
-              label: 'Foto sampul ${journal.plantName}',
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                JournalImage(
+                  url: journal.thumbnail,
+                  label: 'Foto sampul ${journal.plantName}',
+                ),
+                Positioned(
+                  top: 12,
+                  right: 12,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      JournalVisibilityBadge(isPublic: journal.isPublic),
+                      const SizedBox(height: 8),
+                      JournalStatusBadge(status: journal.status),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
         ),
@@ -267,17 +284,6 @@ class _JournalOverview extends StatelessWidget {
           style: text.headlineLarge?.copyWith(color: BaseColors.primary900),
         ),
         const SizedBox(height: 6),
-        Wrap(
-          spacing: 10,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            JournalStatusBadge(status: journal.status),
-            Text(
-              journal.isPublic ? 'Publik' : 'Pribadi',
-              style: text.labelLarge,
-            ),
-          ],
-        ),
         Row(
           children: [
             const Icon(
