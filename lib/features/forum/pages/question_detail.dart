@@ -191,7 +191,7 @@ class _QuestionDetailState extends State<QuestionDetail> {
         body: SafeArea(
           child: Column(
             children: [
-              // Top bar matching question_detail.html ("Diskusi Forum Komunitas" + "Tutup ×")
+              // Top bar ("Diskusi Forum Komunitas" + "Tutup")
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 decoration: const BoxDecoration(
@@ -417,6 +417,7 @@ class _QuestionDetailState extends State<QuestionDetail> {
                         ..._answers.map(
                           (ans) => AnswerCard(
                             key: ValueKey(ans.id ?? ans.hashCode),
+                            questionId: _question.id!,
                             answer: ans,
                             onDeleted: (deletedId) {
                               setState(() {
