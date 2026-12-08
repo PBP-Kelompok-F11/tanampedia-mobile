@@ -9,12 +9,14 @@
   <img src="https://img.shields.io/badge/Django_REST_Framework-A30000?style=for-the-badge&logo=django&logoColor=white" alt="Django REST Framework"/>
 </p>
 
-</div>
-
 <p align="center">
     <strong>Kelas</strong> PBP F | <strong>Kelompok</strong> 11 <br/>
     <strong>We 💓 Mobile Development</strong>
 </p>
+
+https://github.com/user-attachments/assets/db8b7299-5513-4074-a27d-1a4ceb547d8d
+
+</div>
 
 **Tanampedia Mobile** adalah aplikasi edukasi dan berbagi pengetahuan berbasis komunitas yang menghubungkan petani dan pekebun satu sama lain. Aplikasi ini dirancang untuk petani muda yang lebih menikmati proses belajar yang interaktif dan gamified dibandingkan metode konvensional. Tanampedia Mobile menghadirkan ruang diskusi, katalog tanaman yang terverifikasi, kuis dan challenge harian, serta fitur AR untuk melihat tanaman dalam wujud model 3D melalui kamera ponsel. Melalui aplikasi ini, siapa pun dapat memulai berkebun skala kecil dan berkontribusi pada gaya hidup yang lebih berkelanjutan, kapan saja dan di mana saja.
 
