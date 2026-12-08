@@ -168,9 +168,10 @@ class _QuizPageState extends State<QuizPage> {
 
   QuizOptionVisualState _optionState(QuizOption option, dynamic result) {
     if (result != null) {
-      if (option.isCorrect == true) return QuizOptionVisualState.correct;
-      if (option.id == result.selectedOption) return QuizOptionVisualState.wrong;
-      return QuizOptionVisualState.normal;
+      if (option.id != result.selectedOption) return QuizOptionVisualState.normal;
+      return result.isCorrect
+          ? QuizOptionVisualState.correct
+          : QuizOptionVisualState.wrong;
     }
     if (_controller.state == QuizState.submitting) {
       return option.id == _controller.selectedOption
