@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/features/journal/data/journal_repository.dart';
@@ -48,7 +49,7 @@ class _JournalEditorState extends State<JournalEditor> {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(widget.successMessage)));
-      Navigator.of(context).pop(true);
+      context.pop(true);
     } on JournalValidationException catch (error) {
       if (mounted) {
         setState(() {
@@ -74,7 +75,14 @@ class _JournalEditorState extends State<JournalEditor> {
       child: Scaffold(
         appBar: AppBar(
           title: Text(widget.title),
-          automaticallyImplyLeading: !_submitting,
+          automaticallyImplyLeading: false,
+          leading: _submitting
+              ? null
+              : IconButton(
+                  tooltip: 'Kembali',
+                  onPressed: () => context.pop(),
+                  icon: const Icon(Icons.arrow_back),
+                ),
         ),
         body: SafeArea(
           top: false,

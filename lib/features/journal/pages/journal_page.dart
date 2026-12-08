@@ -1,9 +1,10 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/features/auth/state/auth_controller.dart';
-import 'package:tanampedia/features/journal/pages/journal_form_page.dart';
 import 'package:tanampedia/features/journal/state/journal_controller.dart';
+import 'package:tanampedia/features/journal/state/journal_route_args.dart';
 import 'package:tanampedia/features/journal/widgets/journal_feed_tab.dart';
 
 class JournalPage extends StatefulWidget {
@@ -48,10 +49,9 @@ class _JournalPageState extends State<JournalPage>
   }
 
   void _createJournal() {
-    Navigator.of(context, rootNavigator: true).push<bool>(
-      MaterialPageRoute(
-        builder: (_) => JournalFormPage(controller: _controller),
-      ),
+    context.push<void>(
+      '/journal/create',
+      extra: JournalRouteArgs(controller: _controller),
     );
   }
 

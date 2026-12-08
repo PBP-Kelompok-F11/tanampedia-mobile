@@ -1,10 +1,10 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/core/widgets/catalog_states.dart';
 import 'package:tanampedia/features/journal/data/journal_repository.dart';
-import 'package:tanampedia/features/journal/pages/journal_entry_form_page.dart';
-import 'package:tanampedia/features/journal/pages/journal_form_page.dart';
 import 'package:tanampedia/features/journal/state/journal_controller.dart';
+import 'package:tanampedia/features/journal/state/journal_route_args.dart';
 import 'package:tanampedia/features/journal/widgets/journal_badges.dart';
 import 'package:tanampedia/features/journal/widgets/journal_dialogs.dart';
 import 'package:tanampedia/features/journal/widgets/journal_entry_card.dart';
@@ -43,17 +43,13 @@ class _JournalDetailPageState extends State<JournalDetailPage> {
 
   Future<void> _reload() => widget.controller.loadDetail(widget.journalId);
 
-  void _openForm(Widget page) {
-    Navigator.of(context).push<bool>(MaterialPageRoute(builder: (_) => page));
-  }
-
   void _openEntry([JournalEntry? entry]) {
-    _openForm(
-      JournalEntryFormPage(
-        controller: widget.controller,
-        journalId: widget.journalId,
-        entry: entry,
-      ),
+    final base = '/journal/${Uri.encodeComponent(widget.journalId)}/entries';
+    context.push<bool>(
+      entry == null
+          ? '$base/new'
+          : '$base/${Uri.encodeComponent(entry.id)}/edit',
+      extra: JournalRouteArgs(controller: widget.controller, entry: entry),
     );
   }
 
@@ -76,7 +72,7 @@ class _JournalDetailPageState extends State<JournalDetailPage> {
           content: Text(entry == null ? 'Jurnal dihapus.' : 'Entri dihapus.'),
         ),
       );
-      if (entry == null) Navigator.of(context).pop();
+      if (entry == null) context.pop();
     } on ApiException catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context)
@@ -119,8 +115,9 @@ class _JournalDetailPageState extends State<JournalDetailPage> {
                     enabled: !_deleting,
                     onSelected: (edit) {
                       if (edit) {
-                        _openForm(
-                          JournalFormPage(
+                        context.push<bool>(
+                          '/journal/${Uri.encodeComponent(journal.id)}/edit',
+                          extra: JournalRouteArgs(
                             controller: widget.controller,
                             journal: journal,
                           ),
@@ -226,6 +223,13 @@ class _JournalDetailPageState extends State<JournalDetailPage> {
               return JournalEntryCard(
                 key: ValueKey(entry.id),
                 entry: entry,
+                onViewPhoto: () => context.push<void>(
+                  '/journal/${Uri.encodeComponent(journal.id)}/entries/${Uri.encodeComponent(entry.id)}/photo',
+                  extra: JournalRouteArgs(
+                    controller: widget.controller,
+                    entry: entry,
+                  ),
+                ),
                 onEdit: journal.isOwner && !_deleting
                     ? () => _openEntry(entry)
                     : null,

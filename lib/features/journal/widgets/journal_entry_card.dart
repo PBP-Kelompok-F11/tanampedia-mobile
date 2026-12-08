@@ -7,36 +7,16 @@ import 'package:tanampedia/features/journal/widgets/journal_image.dart';
 class JournalEntryCard extends StatelessWidget {
   const JournalEntryCard({
     required this.entry,
+    required this.onViewPhoto,
     this.onEdit,
     this.onDelete,
     super.key,
   });
 
   final JournalEntry entry;
+  final VoidCallback onViewPhoto;
   final VoidCallback? onEdit;
   final VoidCallback? onDelete;
-
-  void _viewPhoto(BuildContext context) {
-    Navigator.of(context).push<void>(
-      MaterialPageRoute(
-        builder: (_) => Scaffold(
-          appBar: AppBar(title: Text(entry.header)),
-          backgroundColor: BaseColors.grey900,
-          body: SafeArea(
-            child: InteractiveViewer(
-              child: SizedBox.expand(
-                child: JournalImage(
-                  url: entry.image,
-                  label: 'Foto perkembangan ${entry.header}',
-                  fit: BoxFit.contain,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -111,7 +91,7 @@ class JournalEntryCard extends StatelessWidget {
                 button: true,
                 label: 'Perbesar foto ${entry.header}',
                 child: InkWell(
-                  onTap: () => _viewPhoto(context),
+                  onTap: onViewPhoto,
                   child: ExcludeSemantics(
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(12),
@@ -128,6 +108,31 @@ class JournalEntryCard extends StatelessWidget {
               ),
             ],
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class JournalEntryPhotoPage extends StatelessWidget {
+  const JournalEntryPhotoPage({required this.entry, super.key});
+
+  final JournalEntry entry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(entry.header)),
+      backgroundColor: BaseColors.grey900,
+      body: SafeArea(
+        child: InteractiveViewer(
+          child: SizedBox.expand(
+            child: JournalImage(
+              url: entry.image,
+              label: 'Foto perkembangan ${entry.header}',
+              fit: BoxFit.contain,
+            ),
+          ),
         ),
       ),
     );

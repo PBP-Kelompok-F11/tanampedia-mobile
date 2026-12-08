@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:tanampedia/core/themes/app_theme.dart';
 import 'package:tanampedia/core/widgets/web_phone_frame.dart';
 import 'package:tanampedia/features/auth/state/auth_controller.dart';
+import 'package:tanampedia/features/journal/state/journal_controller.dart';
 import 'package:tanampedia/services/router_service.dart';
 
 class App extends StatefulWidget {
@@ -15,25 +16,33 @@ class App extends StatefulWidget {
 
 class _AppState extends State<App> {
   late final AuthController _authController;
+  late final JournalController _journalController;
   late final GoRouter _router;
 
   @override
   void initState() {
     super.initState();
     _authController = AuthController()..bootstrap();
+    _journalController = JournalController(
+      tokenProvider: () => _authController.token,
+    );
     _router = RouterService.createRouter(_authController);
   }
 
   @override
   void dispose() {
     _authController.dispose();
+    _journalController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider.value(
-      value: _authController,
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: _authController),
+        ChangeNotifierProvider.value(value: _journalController),
+      ],
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
