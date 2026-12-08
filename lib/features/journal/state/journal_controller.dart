@@ -32,6 +32,10 @@ abstract class _JournalLoadState {
 
 class JournalFeedState extends _JournalLoadState {
   List<PlantJournal> journals = [];
+  bool loadingMore = false;
+  bool hasMore = true;
+  int nextPage = 1;
+  String? moreError;
   String search = '';
   String status = 'all';
   String sort = 'latest';
@@ -43,6 +47,10 @@ class JournalFeedState extends _JournalLoadState {
   void _clearData() {
     _debounce?.cancel();
     journals = [];
+    loadingMore = false;
+    hasMore = true;
+    nextPage = 1;
+    moreError = null;
   }
 }
 
@@ -100,16 +108,66 @@ class JournalController extends ChangeNotifier {
     final state = feed(mine);
     state._debounce?.cancel();
     state._visited = true;
+    state.loadingMore = false;
+    state.nextPage = 1;
+    state.hasMore = true;
+    state.moreError = null;
     return _load(state, () async {
-      final journals = await repository.list(
+      final page = await repository.listPage(
         mine: mine,
+        page: 1,
         search: state.search,
         status: state.status,
         sort: state.sort,
         likedOnly: state.likedOnly,
       );
-      return () => state.journals = journals.toList();
+      return () {
+        state.journals = page.items.toList();
+        state.hasMore = page.hasMore;
+        state.nextPage = 2;
+      };
     });
+  }
+
+  Future<void> loadMoreFeed(bool mine) async {
+    final state = feed(mine);
+    if (state.loading ||
+        state.loadingMore ||
+        !state.loaded ||
+        !state.hasMore) {
+      return;
+    }
+    final version = state._version;
+    final pageNumber = state.nextPage;
+    state.loadingMore = true;
+    state.moreError = null;
+    _changed();
+    try {
+      final page = await repository.listPage(
+        mine: mine,
+        page: pageNumber,
+        search: state.search,
+        status: state.status,
+        sort: state.sort,
+        likedOnly: state.likedOnly,
+      );
+      if (_disposed || version != state._version) return;
+      state.journals.addAll(page.items);
+      state.hasMore = page.hasMore;
+      state.nextPage = pageNumber + 1;
+    } on ApiException catch (error) {
+      if (_disposed || version != state._version) return;
+      if (error is JournalAuthException) {
+        _resetSession(error.message);
+        return;
+      }
+      state.moreError = error.message;
+    } finally {
+      if (!_disposed && version == state._version) {
+        state.loadingMore = false;
+        _changed();
+      }
+    }
   }
 
   void setSearch(bool mine, String value) {

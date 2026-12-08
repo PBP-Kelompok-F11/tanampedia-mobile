@@ -29,9 +29,17 @@ class JournalFeedTab extends StatefulWidget {
 class _JournalFeedTabState extends State<JournalFeedTab>
     with AutomaticKeepAliveClientMixin {
   late final _search = TextEditingController(text: _feed.search);
+  late final _scrollController = ScrollController()..addListener(_onScroll);
   final _working = <String>{};
   JournalController get _controller => widget.controller;
   JournalFeedState get _feed => _controller.feed(widget.mine);
+
+  void _onScroll() {
+    if (_scrollController.hasClients &&
+        _scrollController.position.extentAfter < 480) {
+      _controller.loadMoreFeed(widget.mine);
+    }
+  }
 
   @override
   bool get wantKeepAlive => true;
@@ -39,6 +47,7 @@ class _JournalFeedTabState extends State<JournalFeedTab>
   @override
   void dispose() {
     _search.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -157,6 +166,7 @@ class _JournalFeedTabState extends State<JournalFeedTab>
           return RefreshIndicator(
             onRefresh: () => _controller.refreshFeed(widget.mine),
             child: CustomScrollView(
+              controller: _scrollController,
               key: PageStorageKey(
                 widget.mine ? 'personal-journals' : 'public-journals',
               ),
@@ -188,8 +198,30 @@ class _JournalFeedTabState extends State<JournalFeedTab>
                       widget.mine ? 88 : 24,
                     ),
                     sliver: SliverList.builder(
-                      itemCount: _feed.journals.length,
+                      itemCount:
+                          _feed.journals.length +
+                          (_feed.loadingMore || _feed.moreError != null ? 1 : 0),
                       itemBuilder: (_, index) {
+                        if (index >= _feed.journals.length) {
+                          final moreError = _feed.moreError;
+                          return Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 20),
+                            child: moreError != null
+                                ? Center(
+                                    child: TextButton.icon(
+                                      onPressed: () =>
+                                          _controller.loadMoreFeed(widget.mine),
+                                      icon: const Icon(Icons.refresh_rounded),
+                                      label: Text(
+                                        'Gagal memuat. Coba lagi: $moreError',
+                                      ),
+                                    ),
+                                  )
+                                : const Center(
+                                    child: CircularProgressIndicator(),
+                                  ),
+                          );
+                        }
                         final journal = _feed.journals[index];
                         return Padding(
                           key: ValueKey(journal.id),
