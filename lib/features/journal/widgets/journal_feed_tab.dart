@@ -135,7 +135,7 @@ class _JournalFeedTabState extends State<JournalFeedTab>
               message: 'Hanya pemilik yang dapat mengedit jurnal ini.',
             );
           }
-          await Navigator.of(context).push<bool>(
+          await Navigator.of(context, rootNavigator: true).push<bool>(
             MaterialPageRoute(
               builder: (_) =>
                   JournalFormPage(controller: _controller, journal: details),
