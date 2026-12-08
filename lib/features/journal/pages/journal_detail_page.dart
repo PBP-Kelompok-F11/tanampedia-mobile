@@ -209,7 +209,7 @@ class _JournalDetailPageState extends State<JournalDetailPage> {
                     ),
                     const SizedBox(height: 24),
                     Text(
-                      'Catatan perkembangan (${journal.entryCount ?? entries.length})',
+                      'Catatan perkembangan',
                       style: Theme.of(context).textTheme.headlineMedium,
                     ),
                     const SizedBox(height: 12),
@@ -339,6 +339,11 @@ class _JournalOverview extends StatelessWidget {
         ),
         const Divider(height: 1),
         const SizedBox(height: 16),
+        Text(
+          'Detail tanaman',
+          style: Theme.of(context).textTheme.headlineMedium,
+        ),
+        const SizedBox(height: 12),
         Container(
           width: double.infinity,
           padding: const EdgeInsets.all(20),
@@ -350,16 +355,8 @@ class _JournalOverview extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Detail tanaman',
-                style: text.titleLarge?.copyWith(
-                  color: BaseColors.primary900,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 12),
               Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Expanded(
                     child: _PlantDetailField(
