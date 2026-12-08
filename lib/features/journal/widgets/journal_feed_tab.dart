@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/core/widgets/catalog_states.dart';
 import 'package:tanampedia/features/journal/data/journal_repository.dart';
@@ -200,7 +200,8 @@ class _JournalFeedTabState extends State<JournalFeedTab>
                       inset,
                       0,
                       inset,
-                      widget.mine ? 88 : 24,
+                      (widget.mine ? 88 : 24) +
+                          MediaQuery.paddingOf(context).bottom,
                     ),
                     sliver: SliverList.builder(
                       itemCount: _feed.journals.length,

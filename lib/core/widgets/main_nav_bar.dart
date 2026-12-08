@@ -26,7 +26,7 @@ class MainNavBar extends StatelessWidget {
       onTap: onTap,
       color: BaseColors.primary,
       buttonBackgroundColor: BaseColors.primary600,
-      backgroundColor: BaseColors.surface,
+      backgroundColor: Colors.transparent,
       animationDuration: const Duration(milliseconds: 300),
       items: _icons
           .map((icon) => Icon(icon, color: BaseColors.white100))

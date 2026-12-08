@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tanampedia/features/journal/data/journal_repository.dart';
 import 'package:tanampedia/features/journal/state/journal_controller.dart';
 import 'package:tanampedia/features/journal/widgets/journal_editor.dart';
