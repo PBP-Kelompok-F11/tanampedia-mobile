@@ -10,6 +10,7 @@ import 'package:tanampedia/features/auth/state/auth_controller.dart';
 import 'package:tanampedia/features/forum/data/model.dart';
 import 'package:tanampedia/features/forum/widgets/question_card.dart';
 import 'package:tanampedia/features/forum/pages/question_forum.dart';
+import 'package:tanampedia/features/forum/pages/question_detail.dart';
 
 class ForumPage extends StatefulWidget {
   const ForumPage({super.key});
@@ -263,8 +264,15 @@ class _ForumPageState extends State<ForumPage> {
               ..._questions.map(
                 (q) => QuestionCard(
                   question: q,
-                  onTap: () {
-                    // TODO: Navigate to QuestionDetailPage(question: q)
+                  onTap: () async {
+                    final changed = await Navigator.of(context).push<bool>(
+                      MaterialPageRoute(
+                        builder: (_) => QuestionDetail(question: q),
+                      ),
+                    );
+                    if (changed == true && mounted) {
+                      _loadQuestions();
+                    }
                   },
                 ),
               ),
