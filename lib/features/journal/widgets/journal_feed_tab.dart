@@ -118,7 +118,7 @@ class _JournalFeedTabState extends State<JournalFeedTab>
     try {
       switch (action) {
         case JournalAction.addEntry:
-          await Navigator.of(context).push<bool>(
+          await Navigator.of(context, rootNavigator: true).push<bool>(
             MaterialPageRoute(
               builder: (_) => JournalEntryFormPage(
                 controller: _controller,

@@ -48,7 +48,7 @@ class _JournalPageState extends State<JournalPage>
   }
 
   void _createJournal() {
-    Navigator.of(context).push<bool>(
+    Navigator.of(context, rootNavigator: true).push<bool>(
       MaterialPageRoute(
         builder: (_) => JournalFormPage(controller: _controller),
       ),
