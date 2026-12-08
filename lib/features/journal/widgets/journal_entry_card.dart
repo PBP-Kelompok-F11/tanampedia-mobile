@@ -80,23 +80,30 @@ class JournalEntryCard extends StatelessWidget {
                   ),
               ],
             ),
-            const SizedBox(height: 6),
-            Text(entry.header, style: text.titleLarge),
-            const SizedBox(height: 8),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: background,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 8),
-                child: Text(
-                  condition,
-                  style: text.labelMedium?.copyWith(color: foreground),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Text(entry.header, style: text.titleLarge),
                 ),
-              ),
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: background,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 3,
+                      horizontal: 8,
+                    ),
+                    child: Text(
+                      condition,
+                      style: text.labelMedium?.copyWith(color: foreground),
+                    ),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 10),
             Text(entry.content, style: text.bodyMedium),
             if (entry.image.isNotEmpty) ...[
               const SizedBox(height: 12),
