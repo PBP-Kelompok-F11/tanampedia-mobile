@@ -194,7 +194,7 @@ class _QuizPageState extends State<QuizPage> {
           ),
         ),
         Text(
-          '+${_controller.result?.pointsAwarded ?? 10} PediaPoints',
+          '+${_controller.rewardPoints} PediaPoints',
           style: FontTheme.bodySmall.copyWith(
             color: BaseColors.primary700,
             fontWeight: FontWeight.w600,

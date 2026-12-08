@@ -24,6 +24,7 @@ class QuizController extends ChangeNotifier {
   QuizResult? result;
   String? answerToken;
   DateTime? nextReset;
+  int rewardPoints = 10;
   int? selectedOption;
   String errorMessage = '';
   bool _disposed = false;
@@ -52,6 +53,7 @@ class QuizController extends ChangeNotifier {
       result = response.result;
       answerToken = response.answerToken;
       nextReset = response.status.nextReset;
+      rewardPoints = response.status.rewardPoints;
       if (result != null) {
         state = QuizState.result;
       } else if (question != null && answerToken != null) {
