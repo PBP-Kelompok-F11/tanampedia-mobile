@@ -13,6 +13,13 @@ export 'package:tanampedia/core/network/api_exception.dart';
 export 'journal_errors.dart';
 export 'models/plant_journal.dart';
 
+class JournalPageResult {
+  const JournalPageResult({required this.items, required this.hasMore});
+
+  final List<PlantJournal> items;
+  final bool hasMore;
+}
+
 class JournalRepository {
   JournalRepository({ApiClient? client, String? Function()? tokenProvider})
     : _tokenSession = JournalTokenSession(
@@ -46,6 +53,35 @@ class JournalRepository {
       if (likedOnly) 'liked': '1',
     },
     read: (json) => _readList(json, PlantJournal.fromJson),
+  );
+
+  Future<JournalPageResult> listPage({
+    required bool mine,
+    required int page,
+    String search = '',
+    String status = 'all',
+    String sort = 'latest',
+    bool likedOnly = false,
+  }) => _request(
+    'GET',
+    mine ? '${_root}me/' : _root,
+    query: {
+      if (search.trim().isNotEmpty) 'search': search.trim(),
+      'status': status,
+      'sort': sort,
+      if (likedOnly) 'liked': '1',
+      'page': '$page',
+    },
+    read: (json) {
+      if (json is Map<String, dynamic>) {
+        return JournalPageResult(
+          items: _readList(json['results'], PlantJournal.fromJson),
+          hasMore: json['next'] != null,
+        );
+      }
+      final items = _readList(json, PlantJournal.fromJson);
+      return JournalPageResult(items: items, hasMore: items.length == 20);
+    },
   );
 
   Future<PlantJournal> detail(String id) => _request(

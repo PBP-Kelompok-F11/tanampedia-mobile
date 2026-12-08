@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/features/journal/widgets/journal_badges.dart';
@@ -85,7 +86,7 @@ class _JournalFilterSheetState extends State<JournalFilterSheet> {
                 backgroundColor: BaseColors.primary700,
                 minimumSize: const Size(0, 48),
               ),
-              onPressed: () => Navigator.pop(context, (
+              onPressed: () => context.pop<JournalFilters>((
                 status: _status,
                 sort: _sort,
                 likedOnly: _likedOnly,

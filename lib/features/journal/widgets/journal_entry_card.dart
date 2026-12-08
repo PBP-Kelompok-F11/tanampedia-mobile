@@ -7,36 +7,16 @@ import 'package:tanampedia/features/journal/widgets/journal_image.dart';
 class JournalEntryCard extends StatelessWidget {
   const JournalEntryCard({
     required this.entry,
+    required this.onViewPhoto,
     this.onEdit,
     this.onDelete,
     super.key,
   });
 
   final JournalEntry entry;
+  final VoidCallback onViewPhoto;
   final VoidCallback? onEdit;
   final VoidCallback? onDelete;
-
-  void _viewPhoto(BuildContext context) {
-    Navigator.of(context).push<void>(
-      MaterialPageRoute(
-        builder: (_) => Scaffold(
-          appBar: AppBar(title: Text(entry.header)),
-          backgroundColor: BaseColors.grey900,
-          body: SafeArea(
-            child: InteractiveViewer(
-              child: SizedBox.expand(
-                child: JournalImage(
-                  url: entry.image,
-                  label: 'Foto perkembangan ${entry.header}',
-                  fit: BoxFit.contain,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -80,23 +60,30 @@ class JournalEntryCard extends StatelessWidget {
                   ),
               ],
             ),
-            const SizedBox(height: 6),
-            Text(entry.header, style: text.titleLarge),
-            const SizedBox(height: 8),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: background,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 8),
-                child: Text(
-                  condition,
-                  style: text.labelMedium?.copyWith(color: foreground),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Text(entry.header, style: text.titleLarge),
                 ),
-              ),
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: background,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 3,
+                      horizontal: 8,
+                    ),
+                    child: Text(
+                      condition,
+                      style: text.labelMedium?.copyWith(color: foreground),
+                    ),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 10),
             Text(entry.content, style: text.bodyMedium),
             if (entry.image.isNotEmpty) ...[
               const SizedBox(height: 12),
@@ -104,7 +91,7 @@ class JournalEntryCard extends StatelessWidget {
                 button: true,
                 label: 'Perbesar foto ${entry.header}',
                 child: InkWell(
-                  onTap: () => _viewPhoto(context),
+                  onTap: onViewPhoto,
                   child: ExcludeSemantics(
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(12),
@@ -121,6 +108,31 @@ class JournalEntryCard extends StatelessWidget {
               ),
             ],
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class JournalEntryPhotoPage extends StatelessWidget {
+  const JournalEntryPhotoPage({required this.entry, super.key});
+
+  final JournalEntry entry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(entry.header)),
+      backgroundColor: BaseColors.grey900,
+      body: SafeArea(
+        child: InteractiveViewer(
+          child: SizedBox.expand(
+            child: JournalImage(
+              url: entry.image,
+              label: 'Foto perkembangan ${entry.header}',
+              fit: BoxFit.contain,
+            ),
+          ),
         ),
       ),
     );
