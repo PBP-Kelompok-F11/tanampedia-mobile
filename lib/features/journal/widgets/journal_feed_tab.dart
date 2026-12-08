@@ -197,7 +197,8 @@ class _JournalFeedTabState extends State<JournalFeedTab>
                       inset,
                       0,
                       inset,
-                      widget.mine ? 88 : 24,
+                      (widget.mine ? 88 : 24) +
+                          MediaQuery.paddingOf(context).bottom,
                     ),
                     sliver: SliverList.builder(
                       itemCount: _feed.journals.length,

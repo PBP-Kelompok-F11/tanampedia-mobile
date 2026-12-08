@@ -58,6 +58,10 @@ class _JournalPageState extends State<JournalPage>
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
+    final fabBottomOffset =
+        (MediaQuery.paddingOf(context).bottom -
+                MediaQuery.viewPaddingOf(context).bottom)
+            .clamp(0.0, double.infinity);
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: SafeArea(
@@ -128,12 +132,15 @@ class _JournalPageState extends State<JournalPage>
                     MediaQuery.viewInsetsOf(context).bottom > 0) {
                   return const SizedBox.shrink();
                 }
-                return FloatingActionButton.extended(
-                  backgroundColor: BaseColors.primary700,
-                  foregroundColor: BaseColors.raised,
-                  onPressed: _createJournal,
-                  icon: const Icon(Icons.add),
-                  label: const Text('Buat jurnal'),
+                return Padding(
+                  padding: EdgeInsets.only(bottom: fabBottomOffset),
+                  child: FloatingActionButton.extended(
+                    backgroundColor: BaseColors.primary700,
+                    foregroundColor: BaseColors.raised,
+                    onPressed: _createJournal,
+                    icon: const Icon(Icons.add),
+                    label: const Text('Buat jurnal'),
+                  ),
                 );
               },
             ),

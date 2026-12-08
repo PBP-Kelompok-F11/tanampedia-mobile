@@ -53,7 +53,12 @@ class _QuizPageState extends State<QuizPage> {
         onRefresh: _controller.loadTodayQuiz,
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
+          padding: EdgeInsets.fromLTRB(
+            16,
+            20,
+            16,
+            32 + MediaQuery.paddingOf(context).bottom,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

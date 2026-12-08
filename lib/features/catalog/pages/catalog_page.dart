@@ -81,6 +81,9 @@ class _CatalogPageState extends State<CatalogPage> {
             sliver: SliverToBoxAdapter(child: _buildHeader()),
           ),
           ..._buildContent(),
+          SliverToBoxAdapter(
+            child: SizedBox(height: MediaQuery.paddingOf(context).bottom),
+          ),
         ],
       ),
     );
