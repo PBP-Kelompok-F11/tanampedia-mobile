@@ -18,12 +18,19 @@ class ArboretumModel {
 }
 
 abstract final class ArboretumModels {
-  // Android's Scene Viewer downloads the model itself, so it needs an absolute
-  // public HTTPS URL. Overridable to test before the models are deployed.
+  // The in-app preview on Android loads the model from an absolute URL.
+  // Overridable to test before the models are deployed.
   static const String _remoteBaseUrl = String.fromEnvironment(
     'MODELS_BASE_URL',
     defaultValue:
         'https://pbp-kelompok-f11.github.io/tanampedia-mobile/models/',
+  );
+
+  // Standalone AR page (web/ar.html) that Android opens in Chrome. Overridable
+  // to test before it is deployed.
+  static const String _arPageUrl = String.fromEnvironment(
+    'AR_PAGE_URL',
+    defaultValue: 'https://pbp-kelompok-f11.github.io/tanampedia-mobile/ar.html',
   );
 
   static const List<ArboretumModel> all = [
@@ -40,6 +47,12 @@ abstract final class ArboretumModels {
       if (model.slug == slug) return model;
     }
     return null;
+  }
+
+  static Uri arPageUriFor(ArboretumModel model) {
+    return Uri.parse(_arPageUrl).replace(
+      queryParameters: {'model': model.fileName, 'name': model.name},
+    );
   }
 
   static String urlFor(ArboretumModel model) {
