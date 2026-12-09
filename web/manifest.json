@@ -5,7 +5,7 @@
     "display": "standalone",
     "background_color": "#F2FBF4",
     "theme_color": "#34A853",
-    "description": "A new Flutter project.",
+    "description": "Platform edukasi berkebun berbasis komunitas dengan katalog tanaman, forum diskusi, kuis harian, jurnal tanaman, dan AR untuk melihat tanaman di ruanganmu.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
