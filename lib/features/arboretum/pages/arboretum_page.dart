@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:model_viewer_plus/model_viewer_plus.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/core/themes/font_theme.dart';
+import 'package:tanampedia/features/arboretum/data/ar_launcher.dart';
 import 'package:tanampedia/features/arboretum/data/arboretum_models.dart';
 import 'package:tanampedia/features/arboretum/widgets/arboretum_header.dart';
 
@@ -64,6 +66,16 @@ class _ModelStage extends StatelessWidget {
     }
   ''';
 
+  Future<void> _openAr(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final opened = await ArLauncher.open(ArboretumModels.arPageUriFor(model));
+    if (!opened) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Tidak dapat membuka AR di browser.')),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -75,24 +87,44 @@ class _ModelStage extends StatelessWidget {
               borderRadius: BorderRadius.circular(24),
               child: ColoredBox(
                 color: BaseColors.primary100,
+                // The in-app WebView can't run WebXR, and Scene Viewer is not
+                // reliable on every phone, so on native the AR button below
+                // opens the standalone AR page in Chrome instead.
                 child: ModelViewer(
                   src: ArboretumModels.urlFor(model),
                   alt: 'Model 3D tanaman',
                   backgroundColor: BaseColors.primary100,
                   cameraControls: true,
                   autoRotate: true,
-                  ar: true,
-                  arModes: const ['scene-viewer', 'webxr'],
+                  ar: kIsWeb,
+                  arModes: const ['webxr', 'scene-viewer'],
                   arScale: ArScale.fixed,
                   arPlacement: ArPlacement.floor,
                   shadowIntensity: 1,
                   debugLogging: false,
-                  innerModelViewerHtml: _arButtonHtml,
-                  relatedCss: _arButtonCss,
+                  innerModelViewerHtml: kIsWeb ? _arButtonHtml : null,
+                  relatedCss: kIsWeb ? _arButtonCss : null,
                 ),
               ),
             ),
           ),
+          if (!kIsWeb) ...[
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                onPressed: () => _openAr(context),
+                icon: const Icon(Icons.view_in_ar_rounded),
+                label: const Text('Lihat di ruanganmu'),
+              ),
+            ),
+          ],
           const SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
