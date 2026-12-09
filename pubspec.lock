@@ -18,7 +18,7 @@ packages:
     source: hosted
     version: "14.7.0"
   android_intent_plus:
-    dependency: "direct main"
+    dependency: transitive
     description:
       name: android_intent_plus
       sha256: "4d4bbd619d698cbee3c400ba89246ecb0f525146b0ae05389f62ede47abd5bec"
@@ -707,7 +707,7 @@ packages:
     source: hosted
     version: "1.4.0"
   url_launcher:
-    dependency: "direct main"
+    dependency: transitive
     description:
       name: url_launcher
       sha256: e8cc955c97e06df9879140a1fe301f3d493f01b7c62dec7f46834be31d7e9fda
