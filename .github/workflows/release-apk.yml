@@ -57,4 +57,4 @@ jobs:
           --repo "$GITHUB_REPOSITORY"
           --target "$GITHUB_SHA"
           --title "Tanampedia Mobile $TAG"
-          --notes "APK Android Tanampedia Mobile. Unduh berkas .apk di bawah, lalu pasang di perangkat Android (izinkan instalasi dari sumber tidak dikenal)."
+          --notes "APK Android Tanampedia Mobile."

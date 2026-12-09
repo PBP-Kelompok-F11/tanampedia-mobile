@@ -47,10 +47,6 @@ https://github.com/user-attachments/assets/db8b7299-5513-4074-a27d-1a4ceb547d8d
   <a href="https://github.com/PBP-Kelompok-F11/tanampedia-mobile/releases/latest">Unduh APK</a>
   &nbsp;|&nbsp;
   <a href="https://www.figma.com/design/THxw4O2FNxy30dOkLS9P72/Tanampedia--PBP-F-11-?node-id=41-3&t=ab3mRYb38pmf8KsA-1">Desain Figma</a>
-  &nbsp;|&nbsp;
-  <a href="https://github.com/PBP-Kelompok-F11/tanampedia-mobile/issues">Laporkan Masalah</a>
-  &nbsp;|&nbsp;
-  <a href="https://github.com/PBP-Kelompok-F11/tanampedia-mobile/pulls">Pull Request</a>
 </p>
 
 </div>
@@ -73,11 +69,11 @@ Aplikasi berjalan di Android dan di web dari satu basis kode Flutter, dan keduan
 
 Aplikasi mengenal tiga aktor. Pembeda antarperan ditentukan oleh backend, sedangkan aplikasi mobile menyesuaikan tampilannya.
 
-| Aktor                    | Cara masuk                           | Yang dapat dilakukan                                                                                                                                    |
-| ------------------------ | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pengunjung               | Belum login                          | Melihat onboarding, register, dan login. Seluruh halaman lain diarahkan ke login oleh router, sehingga data pengguna lain tidak terbuka di aplikasi.     |
+| Aktor                     | Cara masuk                           | Yang dapat dilakukan                                                                                                                                     |
+| ------------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pengunjung                | Belum login                          | Melihat onboarding, register, dan login. Seluruh halaman lain diarahkan ke login oleh router, sehingga data pengguna lain tidak terbuka di aplikasi.     |
 | Pengguna (petani/pekebun) | Login dengan akun terdaftar          | Memakai semua modul: forum, katalog, kuis harian, jurnal, leaderboard, profil, dan ARboretum. Hanya dapat mengubah atau menghapus data miliknya sendiri. |
-| Admin                    | Akun staf/superuser di situs web PWS | Mengelola konten dan soal kuis lewat Django Admin di situs web. Hasilnya langsung tampil di aplikasi karena kedua sisi memakai database yang sama.        |
+| Admin                     | Akun staf/superuser di situs web PWS | Mengelola konten dan soal kuis lewat Django Admin di situs web. Hasilnya langsung tampil di aplikasi karena kedua sisi memakai database yang sama.       |
 
 ## Module Definition
 
