@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/core/themes/font_theme.dart';
+import 'package:tanampedia/core/widgets/status_bar_style.dart';
 import 'package:tanampedia/features/auth/state/auth_controller.dart';
 import 'package:tanampedia/features/leaderboard/state/leaderboard_controller.dart';
 import 'package:tanampedia/features/leaderboard/widgets/leaderboard_podium.dart';
@@ -16,6 +17,7 @@ class LeaderboardPage extends StatefulWidget {
 
 class _LeaderboardPageState extends State<LeaderboardPage> {
   final LeaderboardController _controller = LeaderboardController();
+  final GlobalKey _headerKey = GlobalKey();
 
   @override
   void initState() {
@@ -38,17 +40,19 @@ class _LeaderboardPageState extends State<LeaderboardPage> {
   @override
   Widget build(BuildContext context) {
     final myUsername = context.watch<AuthController>().profile?.username;
+    final statusBarHeight = MediaQuery.paddingOf(context).top;
 
-    return Scaffold(
-      backgroundColor: BaseColors.surface,
-      body: SafeArea(
-        bottom: false,
-        child: RefreshIndicator(
+    return ScrollAwareHeaderStatusBar(
+      headerKey: _headerKey,
+      child: Scaffold(
+        backgroundColor: BaseColors.surface,
+        body: RefreshIndicator(
+          edgeOffset: statusBarHeight,
           onRefresh: _controller.loadRanking,
           child: CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
-              SliverToBoxAdapter(child: _buildHeader()),
+              SliverToBoxAdapter(child: _buildHeader(statusBarHeight)),
               ..._buildContent(myUsername),
             ],
           ),
@@ -57,12 +61,14 @@ class _LeaderboardPageState extends State<LeaderboardPage> {
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(double statusBarHeight) {
     final topThree = _controller.ranking.take(3).toList();
 
+    // The gradient runs behind the status bar, so its height is added here.
     return Container(
+      key: _headerKey,
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: EdgeInsets.fromLTRB(16, 8 + statusBarHeight, 16, 24),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
