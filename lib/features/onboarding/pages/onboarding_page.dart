@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/core/themes/font_theme.dart';
+import 'package:tanampedia/core/widgets/status_bar_style.dart';
 import 'package:tanampedia/features/onboarding/data/onboarding_slides.dart';
 import 'package:tanampedia/features/onboarding/state/onboarding_controller.dart';
 import 'package:tanampedia/features/onboarding/widgets/onboarding_dont_show_tile.dart';
@@ -135,6 +136,11 @@ class _OnboardingPageState extends State<OnboardingPage> with SingleTickerProvid
 
   @override
   Widget build(BuildContext context) {
+    // The gradient runs behind the status bar, so its icons must be light.
+    return DarkHeaderStatusBar(child: _buildPage(context));
+  }
+
+  Widget _buildPage(BuildContext context) {
     return PopScope(
       canPop: _index == 0,
       onPopInvokedWithResult: (didPop, _) {
