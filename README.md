@@ -9,10 +9,6 @@
   <a href="https://github.com/PBP-Kelompok-F11/tanampedia-mobile/actions/workflows/analyze.yml"><img src="https://github.com/PBP-Kelompok-F11/tanampedia-mobile/actions/workflows/analyze.yml/badge.svg" alt="Analyze"/></a>
   <a href="https://github.com/PBP-Kelompok-F11/tanampedia-mobile/actions/workflows/deploy-web.yml"><img src="https://github.com/PBP-Kelompok-F11/tanampedia-mobile/actions/workflows/deploy-web.yml/badge.svg" alt="Deploy Web"/></a>
   <a href="https://pbp-kelompok-f11.github.io/tanampedia-mobile/"><img src="https://img.shields.io/github/deployments/PBP-Kelompok-F11/tanampedia-mobile/github-pages?label=GitHub%20Pages&logo=github" alt="GitHub Pages"/></a>
-  <img src="https://img.shields.io/github/last-commit/PBP-Kelompok-F11/tanampedia-mobile?logo=git&logoColor=white" alt="Last commit"/>
-  <img src="https://img.shields.io/github/contributors/PBP-Kelompok-F11/tanampedia-mobile" alt="Contributors"/>
-  <img src="https://img.shields.io/github/issues-pr-closed/PBP-Kelompok-F11/tanampedia-mobile?label=PR%20closed" alt="Pull request closed"/>
-  <img src="https://img.shields.io/github/languages/code-size/PBP-Kelompok-F11/tanampedia-mobile" alt="Code size"/>
 </p>
 
 <p>
@@ -46,7 +42,7 @@
 https://github.com/user-attachments/assets/db8b7299-5513-4074-a27d-1a4ceb547d8d
 
 <p>
-  <a href="https://pbp-kelompok-f11.github.io/tanampedia-mobile/"><strong>Coba Versi Web</strong></a>
+  <a href="https://pbp-kelompok-f11.github.io/tanampedia-mobile/"><strong>Try Tanampedia Mobile Out</strong></a>
   &nbsp;|&nbsp;
   <a href="https://github.com/PBP-Kelompok-F11/tanampedia-mobile/issues">Laporkan Masalah</a>
   &nbsp;|&nbsp;
@@ -58,19 +54,6 @@ https://github.com/user-attachments/assets/db8b7299-5513-4074-a27d-1a4ceb547d8d
 **Tanampedia Mobile** adalah aplikasi edukasi dan berbagi pengetahuan berbasis komunitas yang menghubungkan petani dan pekebun satu sama lain. Aplikasi ini dirancang untuk petani muda yang lebih menikmati proses belajar yang interaktif dan gamified dibandingkan metode konvensional. Tanampedia Mobile menghadirkan ruang diskusi, katalog tanaman yang terverifikasi, kuis dan challenge harian, jurnal tanaman, serta fitur AR untuk melihat tanaman dalam wujud model 3D melalui kamera ponsel. Melalui aplikasi ini, siapa pun dapat memulai berkebun skala kecil dan berkontribusi pada gaya hidup yang lebih berkelanjutan, kapan saja dan di mana saja.
 
 Aplikasi berjalan di Android dan di web dari satu basis kode Flutter, dan keduanya memakai backend Django REST Framework yang sama.
-
-## Daftar Isi
-
-- [Anggota](#anggota)
-- [Module Definition](#module-definition)
-- [Sistem PediaPoint](#sistem-pediapoint)
-- [Tech Stack](#tech-stack)
-- [Setup](#setup)
-- [Folder Structure](#folder-structure)
-- [Routing](#routing)
-- [System Architecture](#system-architecture)
-- [CI/CD Pipeline](#cicd-pipeline)
-- [Batasan Saat Ini](#batasan-saat-ini)
 
 ## Anggota
 
@@ -86,16 +69,16 @@ Aplikasi berjalan di Android dan di web dari satu basis kode Flutter, dan keduan
 
 Seluruh modul sudah ter-merge ke `main` dan dapat dipakai dari satu aplikasi. Kolom endpoint menunjukkan sumber data tiap modul di backend.
 
-| Modul                   | Penanggung Jawab               | Ringkasan                                                  | Endpoint Backend                                              |
-| ----------------------- | ------------------------------ | ---------------------------------------------------------- | ------------------------------------------------------------- |
-| Authentication          | Mohammad Zidane Kurnianto      | Register, login, logout, dan sesi yang tersimpan           | `/api/auth/register/`, `/login/`, `/logout/`, `/profile/`     |
-| Profile                 | Mohammad Zidane Kurnianto      | Profil pengguna, statistik, dan ubah profil                | `/api/auth/profile/`, `/api/auth/profiles/<id>/`              |
-| Leaderboard             | Mohammad Zidane Kurnianto      | Peringkat pengguna berdasarkan PediaPoint                  | `/api/auth/profiles/`                                         |
-| ARboretum               | Mohammad Zidane Kurnianto      | Model 3D tanaman dan penempatannya di ruang nyata lewat AR | Berkas statis `web/models/*.glb` dan `web/ar.html`            |
-| Q&A Forum               | Muhammad Naufal Syarifuddin    | Tanya jawab antarpekebun dengan upvote                     | `/api/forum/question/`, `/api/forum/answer/<id>/upvote/`      |
-| Katalog Tanaman         | Ervhino Aryo Seto              | Referensi tanaman dari Trefle API                          | `/api/catalog/plants/`                                        |
-| Kuis & Challenge Harian | Forza Derian                   | Satu soal pilihan ganda per hari                           | `/api/v1/quiz/`, `/api/v1/quiz/jawab/`                        |
-| User Journal & Posting  | Muhammad Fairus Azfar Arisandi | Jurnal tanaman dengan entri harian dan like                | `/api/v1/journals/`                                           |
+| Modul                   | Penanggung Jawab               | Ringkasan                                                  | Endpoint Backend                                          |
+| ----------------------- | ------------------------------ | ---------------------------------------------------------- | --------------------------------------------------------- |
+| Authentication          | Mohammad Zidane Kurnianto      | Register, login, logout, dan sesi yang tersimpan           | `/api/auth/register/`, `/login/`, `/logout/`, `/profile/` |
+| Profile                 | Mohammad Zidane Kurnianto      | Profil pengguna, statistik, dan ubah profil                | `/api/auth/profile/`, `/api/auth/profiles/<id>/`          |
+| Leaderboard             | Mohammad Zidane Kurnianto      | Peringkat pengguna berdasarkan PediaPoint                  | `/api/auth/profiles/`                                     |
+| ARboretum               | Mohammad Zidane Kurnianto      | Model 3D tanaman dan penempatannya di ruang nyata lewat AR | Berkas statis `web/models/*.glb` dan `web/ar.html`        |
+| Q&A Forum               | Muhammad Naufal Syarifuddin    | Tanya jawab antarpekebun dengan upvote                     | `/api/forum/question/`, `/api/forum/answer/<id>/upvote/`  |
+| Katalog Tanaman         | Ervhino Aryo Seto              | Referensi tanaman dari Trefle API                          | `/api/catalog/plants/`                                    |
+| Kuis & Challenge Harian | Forza Derian                   | Satu soal pilihan ganda per hari                           | `/api/v1/quiz/`, `/api/v1/quiz/jawab/`                    |
+| User Journal & Posting  | Muhammad Fairus Azfar Arisandi | Jurnal tanaman dengan entri harian dan like                | `/api/v1/journals/`                                       |
 
 ### Authentication
 
@@ -141,31 +124,31 @@ Menambah model baru cukup dengan menaruh berkas `.glb` di `web/models/` dan mena
 
 **PediaPoint** adalah poin yang terkumpul dari keaktifan pengguna di berbagai modul, dan **level** adalah predikat yang ditentukan dari jumlah PediaPoint tersebut. Keduanya menjadi representasi kontribusi pengguna di Tanampedia dan menjadi dasar peringkat pada Leaderboard.
 
-| Sumber PediaPoint                  | Penerima                   | Modul           |
-| ---------------------------------- | -------------------------- | --------------- |
-| Jawaban mendapat upvote            | Penjawab                   | Q&A Forum       |
-| Jurnal publik mendapat like        | Pemilik jurnal             | User Journal    |
-| Menjawab soal harian dengan benar  | Pengguna yang menjawab     | Kuis & Challenge |
+| Sumber PediaPoint                 | Penerima               | Modul            |
+| --------------------------------- | ---------------------- | ---------------- |
+| Jawaban mendapat upvote           | Penjawab               | Q&A Forum        |
+| Jurnal publik mendapat like       | Pemilik jurnal         | User Journal     |
+| Menjawab soal harian dengan benar | Pengguna yang menjawab | Kuis & Challenge |
 
 Contoh level yang ada di data saat ini adalah Petani Magang, Bos Panen, dan Sultan Lahan. Perhitungan poin dan penentuan level dilakukan sepenuhnya di backend, sedangkan aplikasi hanya menampilkannya.
 
 ## Tech Stack
 
-| Area              | Teknologi                                                                 | Dipakai Untuk                                                             |
-| ----------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Framework         | Flutter 3.47.9, Dart `^3.13.7`                                            | Basis kode tunggal untuk Android dan web                                  |
-| UI                | `material_ui`, `curved_navigation_bar`                                    | Komponen Material dan bottom navigation melengkung                        |
-| Tipografi         | Bricolage Grotesque, Plus Jakarta Sans                                    | Font judul dan font isi, dibundel sebagai aset                            |
-| Routing           | `go_router`                                                               | Navigasi deklaratif, tab dengan state terjaga, dan pengalihan berdasarkan status login |
-| State management  | `provider` dan `ChangeNotifier`                                           | Satu controller untuk tiap fitur                                          |
-| Networking        | `http`                                                                    | Klien API dengan token dan pemetaan error                                 |
-| Penyimpanan lokal | `shared_preferences`                                                      | Menyimpan token sesi                                                      |
-| Serialisasi       | `json_annotation`, `json_serializable`, `build_runner`                    | Model data yang dibangkitkan otomatis                                     |
-| AR dan 3D         | `model_viewer_plus`, `android_intent_plus`, `url_launcher`                | Penampil model 3D dan pembuka halaman AR di Chrome                        |
-| Backend           | Django REST Framework dengan `TokenAuthentication`                        | API tunggal untuk seluruh client                                          |
-| Data eksternal    | Trefle API                                                                | Data katalog tanaman                                                      |
-| CI/CD             | GitHub Actions, GitHub Pages                                              | Analisis kode dan penerbitan versi web                                    |
-| Task runner       | [`just`](https://github.com/casey/just)                                   | Resep menjalankan aplikasi web dengan port tetap                          |
+| Area              | Teknologi                                                  | Dipakai Untuk                                                                          |
+| ----------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Framework         | Flutter 3.47.9, Dart `^3.13.7`                             | Basis kode tunggal untuk Android dan web                                               |
+| UI                | `material_ui`, `curved_navigation_bar`                     | Komponen Material dan bottom navigation melengkung                                     |
+| Tipografi         | Bricolage Grotesque, Plus Jakarta Sans                     | Font judul dan font isi, dibundel sebagai aset                                         |
+| Routing           | `go_router`                                                | Navigasi deklaratif, tab dengan state terjaga, dan pengalihan berdasarkan status login |
+| State management  | `provider` dan `ChangeNotifier`                            | Satu controller untuk tiap fitur                                                       |
+| Networking        | `http`                                                     | Klien API dengan token dan pemetaan error                                              |
+| Penyimpanan lokal | `shared_preferences`                                       | Menyimpan token sesi                                                                   |
+| Serialisasi       | `json_annotation`, `json_serializable`, `build_runner`     | Model data yang dibangkitkan otomatis                                                  |
+| AR dan 3D         | `model_viewer_plus`, `android_intent_plus`, `url_launcher` | Penampil model 3D dan pembuka halaman AR di Chrome                                     |
+| Backend           | Django REST Framework dengan `TokenAuthentication`         | API tunggal untuk seluruh client                                                       |
+| Data eksternal    | Trefle API                                                 | Data katalog tanaman                                                                   |
+| CI/CD             | GitHub Actions, GitHub Pages                               | Analisis kode dan penerbitan versi web                                                 |
+| Task runner       | [`just`](https://github.com/casey/just)                    | Resep menjalankan aplikasi web dengan port tetap                                       |
 
 ## Setup
 
@@ -191,11 +174,11 @@ Berkas `*.g.dart` tidak ikut di-commit, jadi `build_runner` perlu dijalankan set
 
 Alamat backend dan lokasi aset AR diatur lewat `--dart-define`, tanpa mengubah kode.
 
-| Variabel          | Nilai Default                                                     | Fungsi                                                         |
-| ----------------- | ----------------------------------------------------------------- | -------------------------------------------------------------- |
-| `API_BASE_URL`    | `http://10.0.2.2:8000`                                            | Alamat backend. `10.0.2.2` adalah localhost komputer dari emulator Android |
-| `MODELS_BASE_URL` | `https://pbp-kelompok-f11.github.io/tanampedia-mobile/models/`    | Lokasi berkas model 3D untuk pratinjau di Android              |
-| `AR_PAGE_URL`     | `https://pbp-kelompok-f11.github.io/tanampedia-mobile/ar.html`    | Halaman AR yang dibuka di Chrome pada Android                  |
+| Variabel          | Nilai Default                                                  | Fungsi                                                                     |
+| ----------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `API_BASE_URL`    | `http://10.0.2.2:8000`                                         | Alamat backend. `10.0.2.2` adalah localhost komputer dari emulator Android |
+| `MODELS_BASE_URL` | `https://pbp-kelompok-f11.github.io/tanampedia-mobile/models/` | Lokasi berkas model 3D untuk pratinjau di Android                          |
+| `AR_PAGE_URL`     | `https://pbp-kelompok-f11.github.io/tanampedia-mobile/ar.html` | Halaman AR yang dibuka di Chrome pada Android                              |
 
 ### Running
 
@@ -275,7 +258,7 @@ tanampedia-mobile/
 └── justfile                       # Resep menjalankan aplikasi web
 ```
 
-Isi satu fitur mengikuti pola berikut. Tidak semua fitur memakai seluruh folder.
+Isi satu feature mengikuti pola berikut. Tidak semua feature memakai seluruh folder.
 
 ```
 features/<fitur>/
@@ -284,8 +267,6 @@ features/<fitur>/
 ├── pages/         # Susunan dan tampilan satu halaman
 └── widgets/       # Komponen reusable milik fitur
 ```
-
-Alur data satu arah, dari tampilan sampai backend:
 
 ```mermaid
 flowchart LR
@@ -301,22 +282,20 @@ flowchart LR
 
 Navigasi memakai `go_router`, dikonfigurasi di `lib/services/router_service.dart`. Empat tab utama berada di dalam `StatefulShellRoute`, sehingga posisi scroll dan isian pencarian tiap tab tetap terjaga saat berpindah tab.
 
-| Path                     | Halaman                    | Keterangan                                              |
-| ------------------------ | -------------------------- | ------------------------------------------------------- |
-| `/splash`                | Splash                     | Tampil selama token sesi divalidasi                     |
-| `/auth`                  | Login dan register         | Tujuan pengalihan bagi pengguna yang belum login        |
-| `/forum`                 | Q&A Forum                  | Tab 1                                                   |
-| `/journal`               | User Journal               | Tab 2, dengan sub-halaman detail, form, dan entri       |
-| `/catalog`               | Katalog Tanaman            | Tab 3                                                   |
-| `/catalog/:slug`         | Detail tanaman             | Tampil penuh layar di atas shell                        |
-| `/quiz`                  | Kuis Harian                | Tab 4                                                   |
-| `/leaderboard`           | Leaderboard                | Dibuka dari drawer                                      |
-| `/arboretum`             | Daftar model ARboretum     | Dibuka dari drawer                                      |
-| `/arboretum/:slug`       | Penampil 3D dan AR         | Slug mengikuti slug tanaman di katalog                  |
-| `/profile`               | Profil                     | Dibuka dari drawer                                      |
-| `/profile/edit`          | Ubah profil                |                                                         |
-
-Fungsi `redirect` membaca status login dari `AuthController`. Status yang belum diketahui diarahkan ke `/splash`, pengguna yang belum login diarahkan ke `/auth`, dan pengguna yang sudah login tidak lagi dapat membuka `/auth`.
+| Path               | Halaman                | Keterangan                                        |
+| ------------------ | ---------------------- | ------------------------------------------------- |
+| `/splash`          | Splash                 | Tampil selama token sesi divalidasi               |
+| `/auth`            | Login dan register     | Tujuan pengalihan bagi pengguna yang belum login  |
+| `/forum`           | Q&A Forum              | Tab 1                                             |
+| `/journal`         | User Journal           | Tab 2, dengan sub-halaman detail, form, dan entri |
+| `/catalog`         | Katalog Tanaman        | Tab 3                                             |
+| `/catalog/:slug`   | Detail tanaman         | Tampil penuh layar di atas shell                  |
+| `/quiz`            | Kuis Harian            | Tab 4                                             |
+| `/leaderboard`     | Leaderboard            | Dibuka dari drawer                                |
+| `/arboretum`       | Daftar model ARboretum | Dibuka dari drawer                                |
+| `/arboretum/:slug` | Penampil 3D dan AR     | Slug mengikuti slug tanaman di katalog            |
+| `/profile`         | Profil                 | Dibuka dari drawer                                |
+| `/profile/edit`    | Ubah profil            |                                                   |
 
 ## System Architecture
 
@@ -382,11 +361,3 @@ flowchart TD
 
     D7 --> Pages[("🌍 GitHub Pages")]
 ```
-
-## Batasan Saat Ini
-
-- Login dengan Google OAuth belum tersedia di aplikasi mobile.
-- AR ditargetkan untuk Android dan memerlukan Chrome serta Google Play Services for AR. iOS belum menjadi target.
-- Model 3D yang tersedia baru satu, yaitu Swiss cheese plant (Monstera deliciosa).
-- Layout belum responsif. Di browser desktop, lebar aplikasi ditahan seperti ponsel di dalam bingkai.
-- Pipeline CI saat ini menjalankan `flutter analyze`. Tes dijalankan secara manual dengan `flutter test`.
