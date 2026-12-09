@@ -1,11 +1,11 @@
 {
-    "name": "tanampedia_mobile",
-    "short_name": "tanampedia_mobile",
+    "name": "Tanampedia",
+    "short_name": "Tanampedia",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F2FBF4",
+    "theme_color": "#34A853",
+    "description": "Platform edukasi berkebun berbasis komunitas dengan katalog tanaman, forum diskusi, kuis harian, jurnal tanaman, dan AR untuk melihat tanaman di ruanganmu.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
