@@ -1,6 +1,6 @@
 {
-    "name": "tanampedia_mobile",
-    "short_name": "tanampedia_mobile",
+    "name": "Tanampedia",
+    "short_name": "Tanampedia",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#F2FBF4",
