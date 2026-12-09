@@ -37,6 +37,60 @@ Future<void> _pumpOnboarding(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// Mirrors the real app: the guide is pushed over a home page, and the router
+/// refreshes whenever the onboarding controller notifies.
+Future<void> _pumpReplayFromHome(WidgetTester tester) async {
+  tester.view.physicalSize = const Size(1170, 2532);
+  tester.view.devicePixelRatio = 3;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+
+  tester.platformDispatcher.accessibilityFeaturesTestValue =
+      const FakeAccessibilityFeatures(disableAnimations: true);
+  addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+
+  final controller = OnboardingController();
+  await controller.bootstrap();
+
+  final router = GoRouter(
+    initialLocation: '/home',
+    refreshListenable: controller,
+    redirect: (context, state) {
+      if (controller.status == OnboardingStatus.pending && state.matchedLocation != '/onboarding') {
+        return '/onboarding';
+      }
+      return null;
+    },
+    routes: [
+      GoRoute(
+        path: '/home',
+        builder: (context, state) => Scaffold(
+          body: Center(
+            child: TextButton(
+              onPressed: () => context.push('/onboarding?replay=1'),
+              child: const Text('Buka panduan'),
+            ),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: '/onboarding',
+        builder: (context, state) =>
+            OnboardingPage(replay: state.uri.queryParameters['replay'] == '1'),
+      ),
+      GoRoute(path: '/forum', builder: (context, state) => const Text('forum screen')),
+    ],
+  );
+
+  await tester.pumpWidget(
+    ChangeNotifierProvider.value(
+      value: controller,
+      child: MaterialApp.router(routerConfig: router),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
 Future<void> _goToLastSlide(WidgetTester tester) async {
   for (var i = 0; i < 3; i++) {
     await tester.tap(find.text('Lanjut'));
@@ -74,6 +128,24 @@ void main() {
       expect(find.text('Jangan tampilkan lagi'), findsOneWidget);
       expect(find.text('Mulai Berkebun'), findsOneWidget);
       expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
+    });
+
+    testWidgets('finishing a replay from the drawer closes it instead of restarting it', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({'onboarding_hidden': true});
+      await _pumpReplayFromHome(tester);
+
+      await tester.tap(find.text('Buka panduan'));
+      await tester.pumpAndSettle();
+      expect(find.text('Selamat datang di Tanampedia'), findsOneWidget);
+
+      await _goToLastSlide(tester);
+      await tester.tap(find.text('Selesai'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Selamat datang di Tanampedia'), findsNothing);
+      expect(find.text('Buka panduan'), findsOneWidget);
     });
 
     testWidgets('turning the switch off keeps the onboarding for next launch', (tester) async {

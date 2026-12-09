@@ -53,6 +53,23 @@ void main() {
       expect(notifications, 2);
     });
 
+    test('finishing again once it is done does not notify listeners', () async {
+      SharedPreferences.setMockInitialValues({'onboarding_hidden': true});
+      final controller = OnboardingController();
+      await controller.bootstrap();
+      expect(controller.status, OnboardingStatus.done);
+
+      var notifications = 0;
+      controller.addListener(() => notifications++);
+
+      // This is what the drawer's "Panduan" does when the user presses Selesai.
+      await controller.complete(dontShowAgain: false);
+
+      expect(notifications, 0);
+      expect(controller.hideNextLaunch, isFalse);
+      expect((await SharedPreferences.getInstance()).getBool('onboarding_hidden'), isFalse);
+    });
+
     test('broken storage never traps the user in the onboarding', () async {
       final controller = OnboardingController(
         preferences: () => Future.error(StateError('storage unavailable')),
