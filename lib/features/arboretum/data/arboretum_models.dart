@@ -35,10 +35,40 @@ abstract final class ArboretumModels {
 
   static const List<ArboretumModel> all = [
     ArboretumModel(
+      slug: 'aloe-vera',
+      name: 'Aloe vera',
+      scientificName: 'Aloe vera',
+      fileName: 'aloe-vera.glb',
+    ),
+    ArboretumModel(
+      slug: 'epipremnum-aureum',
+      name: 'Pothos',
+      scientificName: 'Epipremnum aureum',
+      fileName: 'pothos.glb',
+    ),
+    ArboretumModel(
+      slug: 'maranta-leuconeura',
+      name: 'Prayer plant',
+      scientificName: 'Maranta leuconeura',
+      fileName: 'prayer-plant.glb',
+    ),
+    ArboretumModel(
+      slug: 'dracaena-trifasciata',
+      name: 'Snake plant',
+      scientificName: 'Dracaena trifasciata',
+      fileName: 'snake-plant.glb',
+    ),
+    ArboretumModel(
       slug: 'monstera-deliciosa',
       name: 'Swiss cheese plant',
       scientificName: 'Monstera deliciosa',
       fileName: 'swiss-cheese-plant.glb',
+    ),
+    ArboretumModel(
+      slug: 'zamioculcas-zamiifolia',
+      name: 'Zanzibar gem',
+      scientificName: 'Zamioculcas zamiifolia',
+      fileName: 'zanzibar-gem.glb',
     ),
   ];
 
