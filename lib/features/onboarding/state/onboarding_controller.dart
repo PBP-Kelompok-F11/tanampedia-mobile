@@ -35,9 +35,14 @@ class OnboardingController extends ChangeNotifier {
   /// Marks the onboarding as finished for this session and remembers whether
   /// it should be skipped on later launches.
   Future<void> complete({required bool dontShowAgain}) async {
+    final statusChanged = status != OnboardingStatus.done;
     hideNextLaunch = dontShowAgain;
     status = OnboardingStatus.done;
-    notifyListeners();
+
+    // The router refreshes on every notification, and a refresh rebuilds a
+    // guide that was pushed on top of another page (the drawer's "Panduan")
+    // from its first slide. Only the first launch actually changes status.
+    if (statusChanged) notifyListeners();
 
     try {
       final prefs = await _preferences();

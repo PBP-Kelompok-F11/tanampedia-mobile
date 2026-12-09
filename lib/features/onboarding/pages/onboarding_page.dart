@@ -124,10 +124,12 @@ class _OnboardingPageState extends State<OnboardingPage> with SingleTickerProvid
 
     final controller = context.read<OnboardingController>();
     final router = GoRouter.of(context);
+    final replay = widget.replay;
     await controller.complete(dontShowAgain: _dontShowAgain);
-    if (!mounted) return;
 
-    if (widget.replay && router.canPop()) {
+    // The router, not this page, does the navigating, so it must not depend on
+    // this State still being mounted after the await.
+    if (replay && router.canPop()) {
       router.pop();
     } else {
       router.go('/forum');
