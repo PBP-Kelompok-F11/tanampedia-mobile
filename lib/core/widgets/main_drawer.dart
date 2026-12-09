@@ -50,6 +50,13 @@ class MainDrawer extends StatelessWidget {
                     label: 'Profile',
                     onTap: () => _navigate(context, '/profile'),
                   ),
+                  _DrawerMenuItem(
+                    icon: Icons.tips_and_updates_rounded,
+                    iconColor: BaseColors.grey700,
+                    iconBackground: BaseColors.grey100,
+                    label: 'Panduan',
+                    onTap: () => _navigate(context, '/onboarding?replay=1'),
+                  ),
                 ],
               ),
             ),
