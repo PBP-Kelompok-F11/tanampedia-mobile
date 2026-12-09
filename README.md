@@ -44,6 +44,10 @@ https://github.com/user-attachments/assets/db8b7299-5513-4074-a27d-1a4ceb547d8d
 <p>
   <a href="https://pbp-kelompok-f11.github.io/tanampedia-mobile/"><strong>Try Tanampedia Mobile Out</strong></a>
   &nbsp;|&nbsp;
+  <a href="https://github.com/PBP-Kelompok-F11/tanampedia-mobile/releases/latest">Unduh APK</a>
+  &nbsp;|&nbsp;
+  <a href="https://www.figma.com/design/THxw4O2FNxy30dOkLS9P72/Tanampedia--PBP-F-11-?node-id=41-3&t=ab3mRYb38pmf8KsA-1">Desain Figma</a>
+  &nbsp;|&nbsp;
   <a href="https://github.com/PBP-Kelompok-F11/tanampedia-mobile/issues">Laporkan Masalah</a>
   &nbsp;|&nbsp;
   <a href="https://github.com/PBP-Kelompok-F11/tanampedia-mobile/pulls">Pull Request</a>
@@ -64,6 +68,16 @@ Aplikasi berjalan di Android dan di web dari satu basis kode Flutter, dan keduan
 |      <img src="https://github.com/zikabyte.png" width="64" alt="Mohammad Zidane Kurnianto">       | 2506584861 | **Mohammad Zidane Kurnianto**      | Information Systems '25 @ Universitas Indonesia | Authentication, Profile, Leaderboard, & ARboretum |
 | <img src="https://github.com/fairusarisandi.png" width="64" alt="Muhammad Fairus Azfar Arisandi"> | 2506588752 | **Muhammad Fairus Azfar Arisandi** | Information Systems '25 @ Universitas Indonesia | User Journal & Posting                            |
 |      <img src="https://github.com/Roatsky.png" width="64" alt="Muhammad Naufal Syarifuddin">      | 2506602896 | **Muhammad Naufal Syarifuddin**    | Information Systems '25 @ Universitas Indonesia | Q&A Forum                                         |
+
+## Peran Pengguna
+
+Aplikasi mengenal tiga aktor. Pembeda antarperan ditentukan oleh backend, sedangkan aplikasi mobile menyesuaikan tampilannya.
+
+| Aktor                    | Cara masuk                           | Yang dapat dilakukan                                                                                                                                    |
+| ------------------------ | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pengunjung               | Belum login                          | Melihat onboarding, register, dan login. Seluruh halaman lain diarahkan ke login oleh router, sehingga data pengguna lain tidak terbuka di aplikasi.     |
+| Pengguna (petani/pekebun) | Login dengan akun terdaftar          | Memakai semua modul: forum, katalog, kuis harian, jurnal, leaderboard, profil, dan ARboretum. Hanya dapat mengubah atau menghapus data miliknya sendiri. |
+| Admin                    | Akun staf/superuser di situs web PWS | Mengelola konten dan soal kuis lewat Django Admin di situs web. Hasilnya langsung tampil di aplikasi karena kedua sisi memakai database yang sama.        |
 
 ## Module Definition
 
@@ -305,6 +319,18 @@ Onboarding tampil sekali pada peluncuran pertama, sebelum halaman login. Pilihan
 
 Tanampedia menggunakan satu backend untuk melayani banyak client. Flutter Mobile (Android) dan Flutter Web berjalan di atas API yang sama, yang disajikan oleh layanan **Django REST Framework**. Backend ini menjadi satu-satunya sumber data, meliputi data pengguna, forum, journal, kuis, hingga PediaPoint, dan menjadi penghubung ke **Trefle API** untuk data katalog tanaman.
 
+### Alur Integrasi Data Aplikasi Mobile dan Situs Web PWS
+
+Situs web Tanampedia dan aplikasi mobile memakai satu database yang sama. Situs web berjalan di PWS (`https://muhammad-fairus51-tanampedia.pws.cs.ui.ac.id`) sebagai proyek Django, dan di dalam proyek yang sama terdapat endpoint **Django REST Framework** di bawah prefiks `/api/`. Aplikasi mobile tidak menyimpan data statis untuk modul bisnis, seluruhnya diambil lewat endpoint tersebut.
+
+1. **Login.** Aplikasi mengirim `POST /api/auth/login/` berisi username dan kata sandi. Backend memvalidasi lalu mengembalikan token DRF. Token disimpan di perangkat dengan `shared_preferences`.
+2. **Request terautentikasi.** Setiap request berikutnya membawa header `Authorization: Token <token>`. Kelas `ApiClient` di `lib/core/network/` mengirim request lewat paket `http`, menetapkan batas waktu, dan menerjemahkan galat backend menjadi pesan yang dapat dibaca pengguna.
+3. **Serializer dan view.** Di Django, view DRF membaca atau menulis model lewat serializer, lalu merespons dengan JSON. Karena itu data yang ditambahkan lewat situs web, misalnya pertanyaan forum atau jurnal, langsung muncul di aplikasi, dan sebaliknya.
+4. **Pemrosesan JSON.** Di Flutter, JSON diubah menjadi model Dart dengan `json_serializable`, disimpan di controller `ChangeNotifier`, lalu ditampilkan oleh widget lewat `provider`. Aksi pengguna seperti upvote, like, atau mengirim jawaban kuis mengirim `POST`, `PATCH`, atau `DELETE` ke endpoint yang sesuai, lalu daftar dimuat ulang.
+5. **Konsistensi lintas platform.** PediaPoint dan level dihitung di backend, sehingga poin yang didapat dari aplikasi dan dari situs web sama-sama tercermin di leaderboard kedua platform.
+
+Satu pengecualian: model 3D ARboretum adalah berkas statis `.glb` yang dilayani GitHub Pages, sedangkan daftar tanaman yang punya model terdaftar di dalam aplikasi.
+
 GitHub Pages menyajikan dua hal: build Flutter Web dan halaman AR beserta model 3D-nya. Pada Android, tombol AR membuka halaman tersebut di Chrome, yang menjalankan sesi AR melalui WebXR dan ARCore.
 
 ```mermaid
@@ -345,7 +371,7 @@ flowchart LR
 
 ## CI/CD Pipeline
 
-Dua pipeline berjalan di GitHub Actions. **Analyze** berjalan pada setiap push dan pull request ke `main`, dan run yang sudah tertinggal pada branch atau PR yang sama dibatalkan otomatis. **Deploy Web** berjalan pada setiap push ke `main` atau lewat pemicu manual, lalu membangun dan menerbitkan versi web ke **GitHub Pages**. Karena `*.g.dart` tidak ikut di-commit, kedua pipeline menjalankan `build_runner` sebelum langkah berikutnya.
+Tiga pipeline berjalan di GitHub Actions. **Release APK** membangun APK rilis dan menerbitkannya sebagai GitHub Release, dipicu oleh tag berawalan `v` (misalnya `v1.0.0`) atau secara manual dari tab Actions. Dua pipeline lainnya dijelaskan berikut. **Analyze** berjalan pada setiap push dan pull request ke `main`, dan run yang sudah tertinggal pada branch atau PR yang sama dibatalkan otomatis. **Deploy Web** berjalan pada setiap push ke `main` atau lewat pemicu manual, lalu membangun dan menerbitkan versi web ke **GitHub Pages**. Karena `*.g.dart` tidak ikut di-commit, kedua pipeline menjalankan `build_runner` sebelum langkah berikutnya.
 
 ```mermaid
 flowchart TD
