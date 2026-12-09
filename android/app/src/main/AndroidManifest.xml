@@ -2,7 +2,7 @@
     <uses-permission android:name="android.permission.INTERNET"/>
 
     <application
-        android:label="tanampedia_mobile"
+        android:label="Tanampedia"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
