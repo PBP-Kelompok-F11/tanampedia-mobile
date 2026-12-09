@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/core/themes/font_theme.dart';
 import 'package:tanampedia/core/widgets/profile_avatar.dart';
+import 'package:tanampedia/core/widgets/status_bar_style.dart';
 import 'package:tanampedia/features/auth/state/auth_controller.dart';
 
 class MainDrawer extends StatelessWidget {
@@ -11,11 +12,18 @@ class MainDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return DarkHeaderStatusBar(child: _buildDrawer(context));
+  }
+
+  Widget _buildDrawer(BuildContext context) {
     final profile = context.watch<AuthController>().profile;
 
+    // The header's gradient runs behind the status bar, so only the bottom is
+    // kept clear by the SafeArea.
     return Drawer(
       backgroundColor: BaseColors.raised,
       child: SafeArea(
+        top: false,
         child: Column(
           children: [
             _DrawerHeader(
@@ -24,6 +32,7 @@ class MainDrawer extends StatelessWidget {
               profilePictureUrl: profile?.profilePictureUrl,
               pediaPoints: profile?.pediaPoints ?? 0,
               level: profile?.level ?? '',
+              statusBarHeight: MediaQuery.paddingOf(context).top,
             ),
             Expanded(
               child: ListView(
@@ -49,6 +58,13 @@ class MainDrawer extends StatelessWidget {
                     iconBackground: BaseColors.blue100,
                     label: 'Profile',
                     onTap: () => _navigate(context, '/profile'),
+                  ),
+                  _DrawerMenuItem(
+                    icon: Icons.tips_and_updates_rounded,
+                    iconColor: BaseColors.grey700,
+                    iconBackground: BaseColors.grey100,
+                    label: 'Panduan',
+                    onTap: () => _navigate(context, '/onboarding?replay=1'),
                   ),
                 ],
               ),
@@ -86,6 +102,7 @@ class _DrawerHeader extends StatelessWidget {
     required this.profilePictureUrl,
     required this.pediaPoints,
     required this.level,
+    required this.statusBarHeight,
   });
 
   final String displayName;
@@ -93,12 +110,13 @@ class _DrawerHeader extends StatelessWidget {
   final String? profilePictureUrl;
   final int pediaPoints;
   final String level;
+  final double statusBarHeight;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(20, 28, 20, 24),
+      padding: EdgeInsets.fromLTRB(20, 28 + statusBarHeight, 20, 24),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,

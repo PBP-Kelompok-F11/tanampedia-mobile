@@ -21,6 +21,8 @@ import 'package:tanampedia/features/journal/widgets/journal_entry_card.dart';
 import 'package:tanampedia/features/journal/widgets/journal_dialogs.dart';
 import 'package:tanampedia/features/journal/widgets/journal_filter_sheet.dart';
 import 'package:tanampedia/features/leaderboard/pages/leaderboard_page.dart';
+import 'package:tanampedia/features/onboarding/pages/onboarding_page.dart';
+import 'package:tanampedia/features/onboarding/state/onboarding_controller.dart';
 import 'package:tanampedia/features/profile/pages/edit_profile_page.dart';
 import 'package:tanampedia/features/profile/pages/profile_page.dart';
 import 'package:tanampedia/features/quiz/pages/quiz_page.dart';
@@ -30,17 +32,29 @@ class RouterService {
 
   static final rootNavigatorKey = GlobalKey<NavigatorState>();
 
-  static GoRouter createRouter(AuthController authController) {
+  static GoRouter createRouter(
+    AuthController authController,
+    OnboardingController onboardingController,
+  ) {
     return GoRouter(
       navigatorKey: rootNavigatorKey,
       initialLocation: '/splash',
-      refreshListenable: authController,
+      refreshListenable: Listenable.merge([authController, onboardingController]),
       redirect: (context, state) {
         final status = authController.status;
+        final onboarding = onboardingController.status;
         final location = state.matchedLocation;
 
-        if (status == AuthStatus.unknown) {
+        if (status == AuthStatus.unknown || onboarding == OnboardingStatus.unknown) {
           return location == '/splash' ? null : '/splash';
+        }
+        // First launch: the onboarding comes before login or anything else.
+        if (onboarding == OnboardingStatus.pending) {
+          return location == '/onboarding' ? null : '/onboarding';
+        }
+        // Reopened later from the drawer.
+        if (location == '/onboarding') {
+          return null;
         }
         if (status == AuthStatus.unauthenticated) {
           return location == '/auth' ? null : '/auth';
@@ -52,6 +66,11 @@ class RouterService {
       },
       routes: [
         GoRoute(path: '/splash', builder: (context, state) => const SplashPage()),
+        GoRoute(
+          path: '/onboarding',
+          builder: (context, state) =>
+              OnboardingPage(replay: state.uri.queryParameters['replay'] == '1'),
+        ),
         GoRoute(path: '/auth', builder: (context, state) => const AuthPage()),
         GoRoute(
           path: '/leaderboard',

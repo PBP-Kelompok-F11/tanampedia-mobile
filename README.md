@@ -243,6 +243,7 @@ tanampedia-mobile/
 │       ├── quiz/                  # Kuis harian
 │       ├── journal/               # Jurnal tanaman dan entri
 │       ├── arboretum/             # Daftar model 3D, penampil 3D, dan pembuka AR
+│       ├── onboarding/            # Panduan pengenalan aplikasi dan penyimpanan pilihannya
 │       └── example/               # Template skeleton untuk fitur baru
 ├── test/                          # Unit dan widget test
 ├── web/
@@ -285,6 +286,7 @@ Navigasi memakai `go_router`, dikonfigurasi di `lib/services/router_service.dart
 | Path               | Halaman                | Keterangan                                        |
 | ------------------ | ---------------------- | ------------------------------------------------- |
 | `/splash`          | Splash                 | Tampil selama token sesi divalidasi               |
+| `/onboarding`      | Onboarding             | Tampil otomatis pada peluncuran pertama           |
 | `/auth`            | Login dan register     | Tujuan pengalihan bagi pengguna yang belum login  |
 | `/forum`           | Q&A Forum              | Tab 1                                             |
 | `/journal`         | User Journal           | Tab 2, dengan sub-halaman detail, form, dan entri |
@@ -296,6 +298,8 @@ Navigasi memakai `go_router`, dikonfigurasi di `lib/services/router_service.dart
 | `/arboretum/:slug` | Penampil 3D dan AR     | Slug mengikuti slug tanaman di katalog            |
 | `/profile`         | Profil                 | Dibuka dari drawer                                |
 | `/profile/edit`    | Ubah profil            |                                                   |
+
+Onboarding tampil sekali pada peluncuran pertama, sebelum halaman login. Pilihan "Jangan tampilkan lagi" disimpan di perangkat lewat `shared_preferences`, dan onboarding dapat dibuka kembali kapan saja dari menu **Panduan** di drawer.
 
 ## System Architecture
 

@@ -8,3 +8,6 @@ rlweb:
 
 rrweb:
     flutter run -d chrome --web-port=8080 --dart-define=API_BASE_URL=https://muhammad-fairus51-tanampedia.pws.cs.ui.ac.id
+
+rr:
+    flutter run --dart-define=API_BASE_URL=https://muhammad-fairus51-tanampedia.pws.cs.ui.ac.id

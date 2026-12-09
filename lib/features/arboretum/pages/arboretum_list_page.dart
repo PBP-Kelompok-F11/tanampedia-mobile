@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/core/themes/font_theme.dart';
+import 'package:tanampedia/core/widgets/status_bar_style.dart';
 import 'package:tanampedia/features/arboretum/data/arboretum_models.dart';
 import 'package:tanampedia/features/arboretum/widgets/arboretum_header.dart';
 
@@ -12,11 +13,10 @@ class ArboretumListPage extends StatelessWidget {
   Widget build(BuildContext context) {
     const models = ArboretumModels.all;
 
-    return Scaffold(
-      backgroundColor: BaseColors.surface,
-      body: SafeArea(
-        bottom: false,
-        child: Column(
+    return DarkHeaderStatusBar(
+      child: Scaffold(
+        backgroundColor: BaseColors.surface,
+        body: Column(
           children: [
             const ArboretumHeader(
               subtitle: 'Pilih tanaman untuk dilihat dalam 3D dan AR.',

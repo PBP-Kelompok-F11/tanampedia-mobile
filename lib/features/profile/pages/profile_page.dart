@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/core/themes/font_theme.dart';
 import 'package:tanampedia/core/widgets/profile_avatar.dart';
+import 'package:tanampedia/core/widgets/status_bar_style.dart';
 import 'package:tanampedia/features/auth/data/models/profile.dart';
 import 'package:tanampedia/features/auth/state/auth_controller.dart';
 import 'package:tanampedia/features/leaderboard/data/leaderboard_repository.dart';
@@ -17,6 +18,7 @@ class ProfilePage extends StatefulWidget {
 
 class _ProfilePageState extends State<ProfilePage> {
   final LeaderboardRepository _leaderboardRepository = LeaderboardRepository();
+  final GlobalKey _headerKey = GlobalKey();
   int? _rank;
 
   @override
@@ -53,73 +55,82 @@ class _ProfilePageState extends State<ProfilePage> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
-    return Scaffold(
-      backgroundColor: BaseColors.surface,
-      body: SafeArea(
-        bottom: false,
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              _buildHeader(profile),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
-                child: Column(
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _StatCard(
-                            icon: Icons.eco_rounded,
-                            value: '${profile.pediaPoints}',
-                            label: 'PediaPoint',
+    final statusBarHeight = MediaQuery.paddingOf(context).top;
+
+    return ScrollAwareHeaderStatusBar(
+      headerKey: _headerKey,
+      child: Scaffold(
+        backgroundColor: BaseColors.surface,
+        body: SafeArea(
+          top: false,
+          bottom: false,
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                _buildHeader(profile, statusBarHeight),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _StatCard(
+                              icon: Icons.eco_rounded,
+                              value: '${profile.pediaPoints}',
+                              label: 'PediaPoint',
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: _StatCard(
-                            icon: Icons.military_tech_rounded,
-                            value: profile.level,
-                            label: 'Level',
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: _StatCard(
+                              icon: Icons.military_tech_rounded,
+                              value: profile.level,
+                              label: 'Level',
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: _StatCard(
-                            icon: Icons.leaderboard_rounded,
-                            value: _rank != null ? '#$_rank' : '-',
-                            label: 'Peringkat',
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: _StatCard(
+                              icon: Icons.leaderboard_rounded,
+                              value: _rank != null ? '#$_rank' : '-',
+                              label: 'Peringkat',
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 32),
-                    FilledButton.tonalIcon(
-                      onPressed: () => context.push('/profile/edit'),
-                      icon: const Icon(Icons.edit_rounded),
-                      label: const Text('Edit Profil'),
-                    ),
-                    const SizedBox(height: 12),
-                    OutlinedButton.icon(
-                      onPressed: () => context.read<AuthController>().logout(),
-                      icon: const Icon(Icons.logout_rounded),
-                      label: const Text('Keluar'),
-                    ),
-                  ],
+                        ],
+                      ),
+                      const SizedBox(height: 32),
+                      FilledButton.tonalIcon(
+                        onPressed: () => context.push('/profile/edit'),
+                        icon: const Icon(Icons.edit_rounded),
+                        label: const Text('Edit Profil'),
+                      ),
+                      const SizedBox(height: 12),
+                      OutlinedButton.icon(
+                        onPressed: () =>
+                            context.read<AuthController>().logout(),
+                        icon: const Icon(Icons.logout_rounded),
+                        label: const Text('Keluar'),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
     );
   }
 
-  Widget _buildHeader(Profile profile) {
+  Widget _buildHeader(Profile profile, double statusBarHeight) {
     final hasBio = profile.bio != null && profile.bio!.trim().isNotEmpty;
 
+    // The gradient runs behind the status bar, so its height is added here.
     return Container(
+      key: _headerKey,
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
+      padding: EdgeInsets.fromLTRB(16, 8 + statusBarHeight, 16, 28),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
