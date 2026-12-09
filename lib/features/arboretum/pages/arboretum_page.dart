@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:model_viewer_plus/model_viewer_plus.dart';
 import 'package:tanampedia/core/themes/base_colors.dart';
 import 'package:tanampedia/core/themes/font_theme.dart';
+import 'package:tanampedia/core/widgets/status_bar_style.dart';
 import 'package:tanampedia/features/arboretum/data/ar_launcher.dart';
 import 'package:tanampedia/features/arboretum/data/arboretum_models.dart';
 import 'package:tanampedia/features/arboretum/widgets/arboretum_header.dart';
@@ -16,11 +17,10 @@ class ArboretumPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final model = ArboretumModels.forSlug(slug);
 
-    return Scaffold(
-      backgroundColor: BaseColors.surface,
-      body: SafeArea(
-        bottom: false,
-        child: Column(
+    return DarkHeaderStatusBar(
+      child: Scaffold(
+        backgroundColor: BaseColors.surface,
+        body: Column(
           children: [
             ArboretumHeader(
               subtitle: model == null

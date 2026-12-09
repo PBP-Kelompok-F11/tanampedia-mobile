@@ -9,9 +9,12 @@ class ArboretumHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // The gradient runs behind the status bar, so its height is added here.
+    final statusBarHeight = MediaQuery.paddingOf(context).top;
+
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
+      padding: EdgeInsets.fromLTRB(16, 8 + statusBarHeight, 16, 20),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
